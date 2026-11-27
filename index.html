@@ -515,6 +515,23 @@
     border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:7px 9px; font-size:13px; color:var(--ink);
   }
   .tax-expense-form input[type="text"]{ flex:1 1 150px; min-width:120px; }
+  /* saisie intuitive de la description (suggestions des dépenses déjà saisies) — 27/11/2026 */
+  .tax-desc-wrap{ position:relative; flex:1 1 150px; min-width:120px; display:flex; }
+  .tax-desc-wrap input[type="text"]{ flex:1; width:100%; min-width:0; }
+  .tax-suggest{
+    position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:30; background:var(--surface);
+    border:1px solid var(--border); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.14); padding:4px; min-width:min(300px, 80vw);
+  }
+  .tax-suggest[hidden]{ display:none; }
+  .tax-suggest-item{
+    display:flex; align-items:center; gap:8px; width:100%; border:0; background:none; text-align:left; cursor:pointer;
+    padding:7px 9px; border-radius:6px; font:inherit; font-size:13px; color:var(--ink);
+  }
+  .tax-suggest-item.active, .tax-suggest-item:hover{ background:var(--accent-soft); }
+  .tax-suggest-item b{ color:var(--accent); }
+  .tax-suggest-name{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tax-suggest-meta{ font-size:11px; color:var(--ink-3); flex-shrink:0; white-space:nowrap; }
+  .tax-suggest-hint{ font-size:10.5px; color:var(--ink-3); padding:4px 9px 2px; }
   .tax-expense-form input[type="number"]{ width:110px; }
   .tax-expense-form input[type="date"]{ width:140px; }
   .tax-expense-form select{ width:82px; }
@@ -1024,7 +1041,10 @@
     <div id="taxSelectionSummary"></div>
     <h3 class="tax-section-title">Dépenses professionnelles (TVA déductible)</h3>
     <div class="tax-expense-form">
-      <input type="text" id="taxExpDesc" placeholder="Description (optionnel)">
+      <div class="tax-desc-wrap">
+        <input type="text" id="taxExpDesc" placeholder="Description (optionnel)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="taxExpSuggest">
+        <div class="tax-suggest" id="taxExpSuggest" role="listbox" hidden></div>
+      </div>
       <input type="number" id="taxExpMontant" placeholder="Montant TTC" step="0.01" min="0">
       <select id="taxExpTaux">
         <option value="20">20 %</option>
@@ -2892,6 +2912,107 @@
     toast('Dépense ajoutée.');
   }
 
+  /* ---- saisie intuitive de la description d'une dépense (demandé par Séb le 27/11/2026) ----
+     Propose, dès la 1re lettre, les commerces déjà saisis (tous mois, y compris clôturés),
+     sans tenir compte des majuscules/accents. Les plus utilisés d'abord, puis les plus récents,
+     5 maximum. Les variantes d'écriture sont regroupées sous l'orthographe la plus utilisée.
+     Choisir une proposition règle aussi le taux de TVA utilisé la dernière fois pour ce
+     commerce (modifiable) et place le curseur sur le montant. */
+  var expSuggest = { items: [], active: 0 };
+  function normDesc(s){
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function depenseNameStats(){
+    var groups = {};
+    state.depenses.forEach(function(d){
+      var label = String(d.description || '').replace(/\s+/g, ' ').trim();
+      var words = normDesc(label);
+      var key = words.replace(/ /g, ''); // « LEROYMERLIN » et « Leroy Merlin » = même commerce
+      if (!key) return;
+      var g = groups[key] || (groups[key] = { key: key, words: words, count: 0, last: '', lastTaux: null, spellings: {} });
+      g.count++;
+      g.spellings[label] = (g.spellings[label] || 0) + 1;
+      var when = (d.date || '') + '|' + (d.createdAt || '');
+      if (when >= g.last){ g.last = when; g.lastTaux = d.tauxTva; }
+    });
+    return Object.keys(groups).map(function(k){
+      var g = groups[k];
+      g.label = Object.keys(g.spellings).sort(function(a, b){ return g.spellings[b] - g.spellings[a]; })[0];
+      return g;
+    });
+  }
+  function computeExpSuggestions(q){
+    var nq = normDesc(q), nqs = nq.replace(/ /g, '');
+    if (!nqs) return [];
+    return depenseNameStats().filter(function(g){
+      if (g.key === nqs) return false; // déjà écrit en entier : rien à proposer
+      return g.key.indexOf(nqs) === 0 || (' ' + g.words).indexOf(' ' + nq) > -1;
+    }).sort(function(a, b){
+      var pa = a.key.indexOf(nqs) === 0 ? 0 : 1, pb = b.key.indexOf(nqs) === 0 ? 0 : 1;
+      if (pa !== pb) return pa - pb;            // commence par la saisie d'abord
+      if (b.count !== a.count) return b.count - a.count; // puis les plus utilisés
+      return a.last < b.last ? 1 : -1;          // puis les plus récents
+    }).slice(0, 5);
+  }
+  function highlightMatch(label, q){
+    var nl = normDesc(label), nq = normDesc(q);
+    var i = nl.indexOf(nq) === 0 ? 0 : (nl.indexOf(' ' + nq) > -1 ? nl.indexOf(' ' + nq) + 1 : -1);
+    // pas de surlignage si la saisie ne correspond qu'en ignorant les espaces
+    if (i < 0 || !nq || nl.length !== label.length) return escapeHTML(label);
+    return escapeHTML(label.slice(0, i)) + '<b>' + escapeHTML(label.slice(i, i + nq.length)) + '</b>' + escapeHTML(label.slice(i + nq.length));
+  }
+  function renderExpSuggest(){
+    var box = document.getElementById('taxExpSuggest');
+    var input = document.getElementById('taxExpDesc');
+    var items = expSuggest.items;
+    if (!items.length){ box.hidden = true; box.innerHTML = ''; input.setAttribute('aria-expanded', 'false'); return; }
+    var q = input.value;
+    box.innerHTML = items.map(function(g, i){
+      var meta = (g.lastTaux != null ? String(g.lastTaux).replace('.', ',') + ' %' : '') + ' · ' + g.count + '×';
+      return '<button type="button" class="tax-suggest-item' + (i === expSuggest.active ? ' active' : '') + '" role="option" data-sugg="' + i + '">' +
+        '<span class="tax-suggest-name">' + highlightMatch(g.label, q) + '</span>' +
+        '<span class="tax-suggest-meta">' + meta + '</span></button>';
+    }).join('') + '<div class="tax-suggest-hint">Entrée ou Tab pour choisir · ↑↓ pour changer · Échap pour ignorer</div>';
+    box.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    box.querySelectorAll('[data-sugg]').forEach(function(btn){
+      // mousedown + preventDefault : le champ garde le focus, la liste ne se ferme pas avant le clic
+      btn.addEventListener('mousedown', function(e){ e.preventDefault(); pickExpSuggestion(Number(btn.getAttribute('data-sugg'))); });
+    });
+  }
+  function updateExpSuggest(){
+    expSuggest.items = computeExpSuggestions(document.getElementById('taxExpDesc').value);
+    expSuggest.active = 0;
+    renderExpSuggest();
+  }
+  function closeExpSuggest(){ expSuggest.items = []; renderExpSuggest(); }
+  function pickExpSuggestion(i){
+    var g = expSuggest.items[i];
+    if (!g) return;
+    document.getElementById('taxExpDesc').value = g.label;
+    if (g.lastTaux != null){
+      var sel = document.getElementById('taxExpTaux');
+      var val = String(g.lastTaux);
+      if (Array.prototype.some.call(sel.options, function(o){ return o.value === val; })) sel.value = val;
+    }
+    closeExpSuggest();
+    document.getElementById('taxExpMontant').focus();
+  }
+  function wireExpSuggest(){
+    var input = document.getElementById('taxExpDesc');
+    input.addEventListener('input', updateExpSuggest);
+    input.addEventListener('focus', function(){ if (input.value) updateExpSuggest(); });
+    input.addEventListener('blur', function(){ setTimeout(closeExpSuggest, 120); });
+    input.addEventListener('keydown', function(e){
+      var n = expSuggest.items.length;
+      if (!n) return;
+      if (e.key === 'ArrowDown'){ e.preventDefault(); expSuggest.active = (expSuggest.active + 1) % n; renderExpSuggest(); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); expSuggest.active = (expSuggest.active - 1 + n) % n; renderExpSuggest(); }
+      else if (e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey)){ e.preventDefault(); pickExpSuggestion(expSuggest.active); }
+      else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); closeExpSuggest(); }
+    });
+  }
+
   function deleteDepense(id){
     state.depenses = state.depenses.filter(function(x){ return x.id !== id; });
     renderTaxExpenses();
@@ -2940,6 +3061,7 @@
     document.getElementById('btnCloseTax').addEventListener('click', closeTaxHelper);
     document.getElementById('taxScrim').addEventListener('click', closeTaxHelper);
     document.getElementById('btnAddExpense').addEventListener('click', addDepense);
+    wireExpSuggest();
 
     document.getElementById('toggleIncludeAttente').addEventListener('change', function(e){
       state.includeAttente = e.target.checked;
