@@ -549,6 +549,24 @@
   }
   .tax-expense-delete:hover{ background:var(--neg-soft); color:var(--neg); }
   .tax-expense-row.is-next{ opacity:.55; }
+  /* modification d'une dépense déjà saisie (02/12/2026) */
+  .tax-expense-row.is-editable{ cursor:pointer; }
+  .tax-expense-edit{
+    border:none; background:transparent; color:var(--ink-3); cursor:pointer; font-size:13px; padding:2px 6px;
+    border-radius:6px; flex-shrink:0; line-height:1.6;
+  }
+  .tax-expense-edit:hover{ background:var(--accent-soft); color:var(--accent); }
+  .tax-expense-editrow{
+    display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 6px; border-radius:var(--radius-sm);
+    background:var(--accent-soft); border:1px solid var(--accent); margin:2px 0;
+  }
+  .tax-expense-editrow input, .tax-expense-editrow select{
+    border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:5px 7px; font-size:12.5px; color:var(--ink);
+  }
+  .tax-expense-editrow input[type="text"]{ flex:1 1 130px; min-width:110px; }
+  .tax-expense-editrow input[type="number"]{ width:95px; }
+  .tax-expense-editrow input[type="date"]{ width:135px; }
+  .tax-expense-editrow .edit-actions{ display:flex; gap:6px; margin-left:auto; }
   .tax-next-tag{ font-size:10.5px; color:var(--ink-3); border:1px dashed var(--border); border-radius:999px; padding:1px 7px; flex-shrink:0; }
   .tax-next-note{ font-size:12px; color:var(--ink-3); margin:-4px 4px 8px; }
   /* ---------- clôture de la déclaration mensuelle + historique ---------- */
@@ -2632,22 +2650,36 @@
     if (!list.length){
       el.innerHTML = '<div class="invoice-empty">Aucune dépense en cours. Les dépenses des mois déjà déclarés sont dans l’historique, plus bas.</div>';
     } else {
+      // Valeurs en cours de saisie dans la ligne de modification (si la liste est redessinée
+      // pendant qu'on modifie, par ex. à cause de la synchro, on ne perd pas ce qui est tapé).
+      var prevEdit = null;
+      if (taxUi.editId && document.getElementById('taxEditDesc')){
+        prevEdit = { id: taxUi.editId, description: document.getElementById('taxEditDesc').value, montant: document.getElementById('taxEditMontant').value,
+          taux: document.getElementById('taxEditTaux').value, date: document.getElementById('taxEditDate').value };
+      }
       el.innerHTML = list.map(function(d){
+        if (taxUi.editId === d.id) return expenseEditRowHtml(d, prevEdit && prevEdit.id === d.id ? prevEdit : null);
         var ded = depenseDeduction(d);
         var isNext = (d.date||'') > periodEnd; // datée après le mois à déclarer → prochaine déclaration
-        return '<div class="tax-expense-row'+(isNext?' is-next':'')+'">' +
+        return '<div class="tax-expense-row is-editable'+(isNext?' is-next':'')+'" data-edit-row="'+d.id+'" title="Cliquer pour modifier">' +
           '<span class="tax-expense-date">'+formatDateFr(d.date)+'</span>' +
           '<span class="tax-expense-desc">'+escapeHTML(d.description || '—')+'</span>' +
           (isNext ? '<span class="tax-next-tag" title="Ira dans la déclaration suivante">mois suivant</span>' : '') +
           '<span class="tax-expense-amount">'+rawFr(d.montantTTC)+' € TTC</span>' +
           '<span class="tax-expense-taux">'+rawFr(Number(d.tauxTva))+' %</span>' +
           '<span class="tax-expense-ded">-'+fixed2Fr(ded)+' €</span>' +
+          '<button type="button" class="tax-expense-edit" data-edit-id="'+d.id+'" aria-label="Modifier" title="Modifier">✎</button>' +
           '<button type="button" class="tax-expense-delete" data-delete-id="'+d.id+'" aria-label="Supprimer">✕</button>' +
         '</div>';
       }).join('');
       el.querySelectorAll('.tax-expense-delete').forEach(function(btn){
-        btn.addEventListener('click', function(){ deleteDepense(btn.getAttribute('data-delete-id')); });
+        btn.addEventListener('click', function(e){ e.stopPropagation(); deleteDepense(btn.getAttribute('data-delete-id')); });
       });
+      // Clic sur la ligne (ou sur ✎) → modification de la dépense (demandé par Séb le 02/12/2026)
+      el.querySelectorAll('[data-edit-row]').forEach(function(row){
+        row.addEventListener('click', function(){ openExpenseEdit(row.getAttribute('data-edit-row')); });
+      });
+      wireExpenseEditRow();
     }
     var nbNext = list.filter(function(d){ return (d.date||'') > periodEnd; }).length;
     if (nbNext){
@@ -3013,6 +3045,63 @@
     });
   }
 
+  /* ---- modification d'une dépense déjà saisie (demandé par Séb le 02/12/2026) ----
+     Cas d'origine : dépenses de novembre saisies avec la date du jour (décembre), donc
+     comptées dans le mauvais mois. Un clic sur la ligne (ou ✎) la transforme en petit
+     formulaire : description, montant TTC, taux, date. Enregistrer (ou Entrée) / Annuler
+     (ou Échap). Seules les dépenses « en cours » sont listées ici ; celles d'un mois clôturé
+     se modifient après « Rouvrir » dans l'historique. */
+  function expenseEditRowHtml(d, prev){
+    var v = prev || { description: d.description || '', montant: d.montantTTC, taux: String(d.tauxTva), date: d.date || '' };
+    var opts = ['20','10','5.5','2.1'];
+    if (opts.indexOf(String(v.taux)) < 0) opts.push(String(v.taux));
+    return '<div class="tax-expense-editrow" data-editing="'+d.id+'">' +
+      '<input type="date" id="taxEditDate" value="'+escapeHTML(v.date)+'" aria-label="Date">' +
+      '<input type="text" id="taxEditDesc" value="'+escapeHTML(v.description)+'" placeholder="Description" aria-label="Description">' +
+      '<input type="number" id="taxEditMontant" value="'+escapeHTML(String(v.montant))+'" step="0.01" min="0" placeholder="Montant TTC" aria-label="Montant TTC">' +
+      '<select id="taxEditTaux" aria-label="Taux de TVA">' + opts.map(function(o){
+        return '<option value="'+o+'"'+(String(v.taux)===o?' selected':'')+'>'+o.replace('.', ',')+' %</option>';
+      }).join('') + '</select>' +
+      '<span class="edit-actions"><button type="button" class="btn btn-sm btn-ghost" id="btnTaxEditCancel">Annuler</button>' +
+      '<button type="button" class="btn btn-sm btn-primary" id="btnTaxEditSave">Enregistrer</button></span>' +
+    '</div>';
+  }
+  function openExpenseEdit(id){
+    taxUi.editId = id;
+    renderTaxExpenses();
+    var f = document.getElementById('taxEditDate');
+    if (f){ f.focus(); f.closest('.tax-expense-editrow').scrollIntoView({ block: 'nearest' }); }
+  }
+  function cancelExpenseEdit(){ taxUi.editId = null; renderTaxExpenses(); }
+  function saveExpenseEdit(){
+    var d = state.depenses.find(function(x){ return x.id === taxUi.editId; });
+    if (!d){ cancelExpenseEdit(); return; }
+    var montant = Number(document.getElementById('taxEditMontant').value);
+    if (!montant || montant <= 0){ toast('Indique un montant TTC valide.'); return; }
+    var date = document.getElementById('taxEditDate').value;
+    if (!date){ toast('Indique une date.'); return; }
+    d.description = document.getElementById('taxEditDesc').value.replace(/\s+/g, ' ').trim();
+    d.montantTTC = montant;
+    d.tauxTva = Number(document.getElementById('taxEditTaux').value);
+    d.date = date;
+    d.updatedAt = new Date().toISOString();
+    taxUi.editId = null;
+    renderTaxExpenses();
+    persistDepense(d);
+    toast('Dépense modifiée'+(d.description ? ' : '+d.description : '')+'.');
+  }
+  function wireExpenseEditRow(){
+    var row = document.querySelector('.tax-expense-editrow');
+    if (!row) return;
+    row.addEventListener('click', function(e){ e.stopPropagation(); });
+    document.getElementById('btnTaxEditSave').addEventListener('click', saveExpenseEdit);
+    document.getElementById('btnTaxEditCancel').addEventListener('click', cancelExpenseEdit);
+    row.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); saveExpenseEdit(); }
+      else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); cancelExpenseEdit(); }
+    });
+  }
+
   function deleteDepense(id){
     state.depenses = state.depenses.filter(function(x){ return x.id !== id; });
     renderTaxExpenses();
@@ -3024,7 +3113,7 @@
     document.getElementById('taxScrim').classList.add('open');
     document.getElementById('taxModal').classList.add('open');
     document.getElementById('taxExpDate').value = new Date().toISOString().slice(0,10);
-    taxUi.period = null; taxUi.confirmClose = false; taxUi.confirmDelete = false;
+    taxUi.period = null; taxUi.confirmClose = false; taxUi.confirmDelete = false; taxUi.editId = null;
     renderTaxSelectionSummary();
     renderTaxExpenses();
   }
