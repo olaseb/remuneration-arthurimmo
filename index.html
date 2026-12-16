@@ -2446,6 +2446,7 @@
     var curKey = currentMonthKey();
     invoiceEligibleDossiers().forEach(function(d){
       if (d.type === 'APPORTEUR') return; // les VousFinancer : on pose la question (voir plus bas)
+      if (d.aFacturer) return; // déjà facturé (« À encaisser ») : jamais recoché d'office — demandé par Séb le 16/12/2026
       if (d.dateEncaissement && d.dateEncaissement.slice(0, 7) === curKey){
         invoiceHelper.selected[d.id] = true;
       }
