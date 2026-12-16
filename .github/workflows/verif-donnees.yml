@@ -1,0 +1,27 @@
+# Contrôle de sécurité (16/12/2026) : le dépôt est public, il ne doit contenir
+# AUCUNE donnée de dossier (noms de clients, montants nominatifs...).
+# Les données vivent uniquement dans Firestore, protégé par les règles de sécurité.
+# Si ce contrôle échoue, GitHub envoie un e-mail d'alerte au propriétaire.
+name: Verification absence de donnees
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aucune donnee de dossier dans le code
+        run: |
+          set -e
+          FICHIERS=$(git ls-files '*.html' '*.js' '*.json' '*.md' '*.txt' '*.csv')
+          ERREUR=0
+          # 1) liste de dossiers en dur (ex. { id:"...", nom:"..." })
+          if grep -nE '\bnom\s*:\s*"[^"]+"' $FICHIERS; then echo "::error::Un dossier nominatif semble ecrit en dur dans le code."; ERREUR=1; fi
+          if grep -nE '"nom"\s*:\s*"[^"]+"' $FICHIERS; then echo "::error::Des donnees JSON nominatives semblent presentes."; ERREUR=1; fi
+          # 2) ancienne liste de depart
+          if grep -n 'SEED_DOSSIERS' $FICHIERS; then echo "::error::La liste SEED_DOSSIERS est revenue."; ERREUR=1; fi
+          # 3) fichiers de sauvegarde ou d'export
+          if git ls-files | grep -iE '(sauvegarde|backup|export|dump).*\.(json|csv)$'; then echo "::error::Un fichier de sauvegarde ne doit pas etre dans ce depot public."; ERREUR=1; fi
+          exit $ERREUR
