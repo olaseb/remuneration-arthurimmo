@@ -1,0 +1,3399 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registre Arthurimmo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='2' y1='2' x2='40' y2='40' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%234C5FE0'/%3E%3Cstop offset='100%25' stop-color='%2316A672'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='42' height='42' rx='11' fill='url(%23g)'/%3E%3Cg stroke='%23fff' stroke-linecap='round'%3E%3Ccircle cx='13.6' cy='27' r='5.4' fill='none' stroke-width='2.8'/%3E%3Cline x1='18.8' y1='27' x2='29' y2='27' stroke-width='2.8'/%3E%3Cline x1='24' y1='27' x2='24' y2='31.2' stroke-width='2.4'/%3E%3Cline x1='28' y1='27' x2='28' y2='30' stroke-width='2.4'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='23' y='19' width='2.6' height='5' rx='1.3'/%3E%3Crect x='27.6' y='15' width='2.6' height='9' rx='1.3'/%3E%3Crect x='32.2' y='10.5' width='2.6' height='13.5' rx='1.3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#4C5FE0">
+<style>
+  :root{
+    --bg:#F5F6FA;
+    --surface:#FFFFFF;
+    --surface-2:#EEF0F6;
+    --border:#E1E4ED;
+    --ink:#171A2B;
+    --ink-2:#5B6178;
+    --ink-3:#9297AC;
+    --accent:#4C5FE0;
+    --accent-2:#16A672;
+    --accent-ink:#FFFFFF;
+    --accent-soft:#E7E9FB;
+    --pos:#16A672;
+    --pos-soft:#DDF3EA;
+    --warn:#B9800F;
+    --warn-soft:#FBEED2;
+    --neg:#DD4B4B;
+    --neg-soft:#FCE1E1;
+    --amber:#F97316;
+    --amber-ink:#FFFFFF;
+    --amber-soft:#FDE6D3;
+    --chart-1:#16A672;
+    --chart-2:#4C5FE0;
+    --chart-compare:#C3C8DA;
+    --shadow-sm: 0 1px 2px rgba(23,26,43,.06);
+    --shadow-lg: 0 16px 40px -20px rgba(23,26,43,.28);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --font-display:'Nunito Sans', 'Segoe UI', Arial, sans-serif;
+    --font-body:'Nunito Sans', 'Segoe UI', Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0E1020;
+      --surface:#171A2E;
+      --surface-2:#20233B;
+      --border:#2C304A;
+      --ink:#EDEFF7;
+      --ink-2:#B7BAD0;
+      --ink-3:#7D8199;
+      --accent:#7480EE;
+      --accent-2:#20A87A;
+      --accent-ink:#0E1020;
+      --accent-soft:#262B4A;
+      --pos:#20A87A;
+      --pos-soft:#163529;
+      --warn:#D9A54A;
+      --warn-soft:#3A2E17;
+      --neg:#E36767;
+      --neg-soft:#3A2020;
+      --amber:#FB923C;
+      --amber-ink:#1A1200;
+      --amber-soft:#3D2A12;
+      --chart-1:#20A87A;
+      --chart-2:#7480EE;
+      --chart-compare:#454A6B;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.5);
+      --shadow-lg: 0 20px 46px -20px rgba(0,0,0,.7);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0E1020;
+    --surface:#171A2E;
+    --surface-2:#20233B;
+    --border:#2C304A;
+    --ink:#EDEFF7;
+    --ink-2:#B7BAD0;
+    --ink-3:#7D8199;
+    --accent:#7480EE;
+    --accent-2:#20A87A;
+    --accent-ink:#0E1020;
+    --accent-soft:#262B4A;
+    --pos:#20A87A;
+    --pos-soft:#163529;
+    --warn:#D9A54A;
+    --warn-soft:#3A2E17;
+    --neg:#E36767;
+    --neg-soft:#3A2020;
+    --amber:#FB923C;
+    --amber-ink:#1A1200;
+    --amber-soft:#3D2A12;
+    --chart-1:#20A87A;
+    --chart-2:#7480EE;
+    --chart-compare:#454A6B;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.5);
+    --shadow-lg: 0 20px 46px -20px rgba(0,0,0,.7);
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--accent-soft); }
+  a{ color:inherit; }
+  button, input, select{ font-family:inherit; font-size:inherit; color:inherit; }
+  h1,h2,h3{ font-family:var(--font-display); font-weight:700; margin:0; text-wrap:balance; }
+  .num{ font-variant-numeric: tabular-nums; font-feature-settings:'tnum' 1; }
+  .app{ max-width:1320px; margin:0 auto; padding:22px 26px 80px; }
+
+  /* ---------- header ---------- */
+  header.topbar{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:20px;
+    flex-wrap:wrap; margin-bottom:22px;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-mark{
+    width:42px; height:42px; border-radius:11px; flex-shrink:0;
+    box-shadow:var(--shadow-sm);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .brand-mark svg{ display:block; width:100%; height:100%; }
+  .brand-text h1{ font-size:22px; }
+  .brand-text .sub{ color:var(--ink-3); font-size:12.5px; letter-spacing:.02em; margin-top:2px;}
+  .topbar-controls{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .field-inline{ display:flex; align-items:center; gap:6px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:6px 10px; box-shadow:var(--shadow-sm);}
+  .field-inline label{ font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3); }
+  .field-inline select{ border:none; background:transparent; font-weight:600; cursor:pointer; }
+  .field-inline select:focus-visible{ outline:2px solid var(--accent); border-radius:4px; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:7px; border:1px solid var(--border);
+    background:var(--surface); color:var(--ink); padding:9px 15px; border-radius:var(--radius-sm);
+    font-weight:600; font-size:13.5px; cursor:pointer; box-shadow:var(--shadow-sm);
+    transition:transform .12s ease, background .15s ease;
+  }
+  .btn:hover{ background:var(--surface-2); }
+  .btn:active{ transform:translateY(1px); }
+  .btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .btn-primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .btn-primary:hover{ filter:brightness(1.06); }
+  .btn-ghost{ background:transparent; box-shadow:none; }
+  .btn-danger{ color:var(--neg); }
+  .btn-amber{ background:var(--amber); border-color:var(--amber); color:var(--amber-ink); }
+  .btn-amber:hover{ filter:brightness(1.06); }
+  .btn-green{ background:var(--pos); border-color:var(--pos); color:#FFFFFF; }
+  .btn-green:hover{ filter:brightness(1.06); }
+  .btn-sm{ padding:6px 10px; font-size:12.5px; }
+
+  .sync-pill{
+    display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-3);
+    padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:var(--surface);
+  }
+  .sync-dot{ width:7px; height:7px; border-radius:50%; background:var(--ink-3); }
+  .sync-pill.live .sync-dot{ background:var(--pos); box-shadow:0 0 0 3px var(--pos-soft); }
+  .sync-pill.local .sync-dot{ background:var(--warn); box-shadow:0 0 0 3px var(--warn-soft); }
+
+  /* ---------- KPI grid ---------- */
+  .kpi-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:14px;
+  }
+  .kpi-grid.secondary{ grid-template-columns:repeat(4,1fr); }
+  .net-summary-card{
+    display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .net-summary-label{ font-size:12px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+  .net-summary-values{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .net-summary-annuel{ font-family:var(--font-display); font-size:28px; font-weight:700; color:var(--pos); }
+  .net-summary-mensuel{ font-size:13.5px; color:var(--ink-3); }
+  .net-summary-toggle{
+    display:flex; align-items:center; gap:9px; font-size:12.5px; color:var(--ink-2); cursor:pointer;
+    background:var(--surface-2); border:1px solid var(--border); border-radius:999px; padding:8px 14px;
+    flex-shrink:0; white-space:nowrap;
+  }
+  .net-summary-toggle input{ width:auto; accent-color:var(--accent); cursor:pointer; }
+  .status-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px; }
+  .status-tile{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md);
+    padding:14px 16px; box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:12px;
+  }
+  .status-tile .dot{ width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+  .status-tile.paye .dot{ background:var(--pos); }
+  .status-tile.attente .dot{ background:var(--warn); }
+  .status-tile.annule .dot{ background:var(--neg); }
+  .status-tile .count{ font-family:var(--font-display); font-size:26px; font-weight:700; }
+  .status-tile .label{ font-size:12px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.05em; }
+
+  .kpi-tile{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md);
+    padding:15px 16px; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; gap:5px;
+    min-width:0;
+  }
+  .kpi-tile .label{ font-size:12px; color:var(--ink-3); text-transform:uppercase; letter-spacing:.05em; }
+  .kpi-tile .value{ font-family:var(--font-display); font-size:25px; font-weight:700; letter-spacing:-.01em; }
+  .kpi-tile .value.accent{ color:var(--accent); }
+  .kpi-tile .foot{ font-size:12px; color:var(--ink-3); }
+  .kpi-tile .foot.pos{ color:var(--pos); }
+  .kpi-tile .foot.warn{ color:var(--warn); }
+
+  /* ---------- panels / cards ---------- */
+  .panels{ display:grid; grid-template-columns:1.35fr 1fr; gap:14px; margin-bottom:14px; align-items:stretch; }
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:20px 22px; box-shadow:var(--shadow-sm);
+  }
+  .card-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:14px; }
+  .card-head h2{ font-size:16px; }
+  .card-head .hint{ font-size:12px; color:var(--ink-3); }
+  .chart-head-right{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .legend{ display:flex; gap:14px; font-size:12px; color:var(--ink-2); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  /* bar chart */
+  .chart-wrap{ position:relative; }
+  .chart-svg text{ font-family:var(--font-body); fill:var(--ink-3); font-size:10.5px; }
+  .chart-svg .axis-line{ stroke:var(--border); stroke-width:1; }
+  .bar{ transition:opacity .12s ease; cursor:pointer; }
+  .bar:hover{ opacity:.82; }
+  .tier-band{ opacity:.5; }
+  .chart-tooltip{
+    position:absolute; pointer-events:none; background:var(--ink); color:var(--bg);
+    padding:8px 10px; border-radius:8px; font-size:12px; box-shadow:var(--shadow-lg);
+    transform:translate(-50%,-115%); white-space:nowrap; opacity:0; transition:opacity .1s ease; z-index:5;
+    line-height:1.45;
+  }
+  :root[data-theme="dark"] .chart-tooltip, :root:not([data-theme="light"]) .chart-tooltip{ background:var(--surface-2); color:var(--ink); border:1px solid var(--border); }
+  .chart-tooltip.show{ opacity:1; }
+  .chart-tooltip b{ font-variant-numeric:tabular-nums; }
+
+  /* objectif + plafond */
+  .gauge-block + .gauge-block{ margin-top:18px; padding-top:18px; border-top:1px solid var(--border); }
+  .gauge-top{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+  .gauge-top .t{ font-size:13px; font-weight:600; }
+  .gauge-top .v{ font-family:var(--font-display); font-size:18px; font-weight:700; }
+  /* objectif net annuel modifiable directement sur la carte (demandé par Séb le 04/11/2026) */
+  .obj-edit-trigger{ display:inline-flex; align-items:baseline; gap:6px; border:none; background:none; color:inherit; font:inherit; cursor:pointer; padding:2px 6px; margin:-2px -6px; border-radius:var(--radius-sm); }
+  .obj-edit-trigger:hover{ background:var(--surface-2); }
+  .obj-pencil{ font-size:13px; color:var(--ink-3); }
+  .obj-edit-trigger:hover .obj-pencil{ color:var(--accent); }
+  .obj-edit{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:var(--surface-2); border-radius:var(--radius-md); padding:10px 12px; margin:0 0 10px; font-size:13px; color:var(--ink-2); }
+  .obj-edit[hidden]{ display:none; }
+  .obj-edit input{ width:90px; border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:6px 8px; font-size:13px; text-align:right; color:var(--ink); }
+  .obj-edit-actions{ display:flex; gap:8px; margin-left:auto; }
+  .bar-track{ height:10px; border-radius:999px; background:var(--surface-2); overflow:hidden; position:relative; }
+  .bar-fill{ height:100%; border-radius:999px; background:var(--accent); transition:width .5s cubic-bezier(.2,.8,.2,1); }
+  .bar-fill.pos{ background:var(--pos); }
+  .bar-track .marker{ position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink); opacity:.35; }
+  .gauge-sub{ display:flex; justify-content:space-between; font-size:12px; color:var(--ink-3); margin-top:6px; }
+  .gauge-sub-stack{ display:flex; justify-content:space-between; margin-top:8px; }
+  .stack-item{ display:flex; flex-direction:column; gap:1px; }
+  .stack-item.align-right{ align-items:flex-end; }
+  .stack-primary{ font-size:13.5px; font-weight:700; color:var(--ink); }
+  .stack-secondary{ font-size:11.5px; color:var(--ink-3); }
+  .sim-row{ display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; color:var(--ink-2); flex-wrap:wrap; }
+  .sim-row input{ width:88px; border:1px solid var(--border); border-radius:6px; padding:4px 7px; background:var(--surface); }
+
+  /* ---------- dossiers section ---------- */
+  .dossiers-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); overflow:hidden; margin-bottom:14px; }
+  .dossiers-head{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:18px 22px 0; flex-wrap:wrap; }
+  .tabs-actions{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .tabs{ display:flex; gap:4px; background:var(--surface-2); padding:4px; border-radius:999px; }
+  .tab{ border:none; background:transparent; padding:7px 14px; border-radius:999px; font-size:12.5px; font-weight:600; color:var(--ink-2); cursor:pointer; }
+  .tab.active{ background:var(--surface); color:var(--ink); box-shadow:var(--shadow-sm); }
+  .tab:focus-visible{ outline:2px solid var(--accent); }
+  .search-row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .sort-field select{ max-width:170px; }
+  .search-row input[type="search"]{
+    border:1px solid var(--border); background:var(--surface); border-radius:var(--radius-sm);
+    padding:8px 12px; width:220px;
+  }
+  .table-scroll{ overflow-x:auto; padding:16px 22px 20px; }
+  table.dossiers{ width:100%; border-collapse:collapse; min-width:760px; }
+  table.dossiers th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); font-weight:600; padding:0 12px 10px; border-bottom:1px solid var(--border); }
+  table.dossiers td{ padding:12px; border-bottom:1px solid var(--border); font-size:13.5px; vertical-align:middle; }
+  table.dossiers tbody tr{ cursor:pointer; }
+  table.dossiers tbody tr:hover{ background:var(--surface-2); }
+  table.dossiers tbody tr:last-child td{ border-bottom:none; }
+  table.dossiers tfoot td{ padding:12px; font-weight:700; border-top:1px solid var(--border); }
+  .apporteurs-card{ margin-bottom:14px; }
+  .apporteurs-card table.dossiers tbody tr{ cursor:default; }
+  .apporteurs-card table.dossiers tbody tr:hover{ background:transparent; }
+  td.num, th.num{ text-align:right; font-variant-numeric:tabular-nums; }
+  .pill{ display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:600; }
+  .pill.paye{ background:var(--pos-soft); color:var(--pos); }
+  .pill.attente{ background:var(--warn-soft); color:var(--warn); }
+  .pill.annule{ background:var(--neg-soft); color:var(--neg); }
+  .type-tag{ font-size:11px; color:var(--ink-3); border:1px solid var(--border); border-radius:5px; padding:1px 6px; margin-left:6px; }
+  .contact-tag{ font-size:11px; color:var(--ink-3); margin-left:6px; white-space:nowrap; }
+  .contact-tag::before{ content:"👤"; margin-right:3px; font-size:10px; opacity:0.75; }
+  /* ---------- avancement des dossiers apporteurs (Déposé › Accord › Offre) ---------- */
+  .avct{ display:flex; align-items:center; flex-wrap:wrap; gap:0; margin-top:6px; }
+  .avct-step{
+    font:inherit; font-size:11px; line-height:1; padding:4px 9px; border-radius:999px; cursor:pointer;
+    border:1px dashed var(--border); background:transparent; color:var(--ink-3); white-space:nowrap;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .avct-step:hover{ border-color:var(--accent); color:var(--accent); border-style:solid; }
+  .avct-step.done{ border:1px solid transparent; color:var(--pos); padding-left:4px; padding-right:4px; }
+  .avct-step.done::before{ content:"✓ "; font-weight:700; }
+  .avct-step.done:hover{ color:var(--accent); }
+  .avct-step.current{ border:1px solid transparent; font-weight:700; cursor:default; }
+  .avct-step.current::before{ content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:currentColor; margin-right:5px; vertical-align:1px; }
+  .avct-step.current.s-depose{ background:var(--warn-soft); color:var(--warn); }
+  .avct-step.current.s-accord{ background:var(--accent-soft); color:var(--accent); }
+  .avct-step.current.s-offre{ background:var(--pos-soft); color:var(--pos); }
+  .avct-sep{ width:12px; height:1px; background:var(--border); margin:0 3px; flex-shrink:0; }
+  .avct-sep.done{ background:var(--pos); opacity:.6; }
+  table.dossiers tbody tr.row-to-collect td{ background:var(--amber-soft); }
+  table.dossiers tbody tr.row-to-collect:hover td{ filter:brightness(0.96); }
+  .to-collect-tag{
+    font-size:11px; font-weight:700; color:var(--amber); border:1px solid var(--amber); border-radius:5px;
+    padding:1px 6px; margin-left:6px; white-space:nowrap; cursor:pointer; background:none; font-family:inherit;
+  }
+  .to-collect-tag:hover{ background:var(--amber-soft); }
+  .collect-confirm{ display:inline-flex; align-items:center; gap:6px; margin-left:6px; font-size:11.5px; color:var(--ink-2); white-space:nowrap; }
+  .collect-confirm .btn{ padding:2px 8px; font-size:11.5px; }
+  .empty-row td{ text-align:center; color:var(--ink-3); padding:30px 0; }
+  .group-sep td{ background:var(--surface-2); color:var(--ink-3); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:7px 14px; border-top:1px solid var(--border); }
+
+  /* ---------- drawer ---------- */
+  .scrim{ position:fixed; inset:0; background:rgba(20,17,12,.42); backdrop-filter:blur(1px); opacity:0; pointer-events:none; transition:opacity .18s ease; z-index:20; }
+  .scrim.open{ opacity:1; pointer-events:auto; }
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:min(460px,100%); background:var(--surface);
+    border-left:1px solid var(--border); box-shadow:var(--shadow-lg); transform:translateX(100%);
+    transition:transform .22s cubic-bezier(.2,.8,.2,1); z-index:21; display:flex; flex-direction:column;
+  }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{ display:flex; align-items:center; justify-content:space-between; padding:18px 20px; border-bottom:1px solid var(--border); }
+  .drawer-head h2{ font-size:17px; }
+  .drawer-body{ padding:18px 20px; overflow-y:auto; flex:1; }
+  .drawer-foot{ padding:16px 20px; border-top:1px solid var(--border); display:flex; gap:8px; justify-content:space-between; }
+  .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .form-grid .full{ grid-column:1/-1; }
+  .form-field label{ display:block; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); margin-bottom:5px; }
+  .form-field input, .form-field select{
+    width:100%; border:1px solid var(--border); background:var(--bg); border-radius:var(--radius-sm);
+    padding:9px 11px; font-size:13.5px;
+  }
+  .form-field input:focus-visible, .form-field select:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+  .form-field input:disabled{ color:var(--ink-3); background:var(--surface-2); cursor:not-allowed; }
+  .radio-group{ display:flex; gap:6px; }
+  .radio-group label{
+    flex:1; text-align:center; border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 4px;
+    font-size:12.5px; font-weight:600; cursor:pointer; color:var(--ink-2);
+  }
+  .radio-group input{ display:none; }
+  .radio-group input:checked + span{ color:var(--accent-ink); }
+  .radio-group label:has(input:checked){ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+
+  .preview{ margin-top:18px; background:var(--surface-2); border-radius:var(--radius-md); padding:14px 16px; }
+  .preview h3{ font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); margin-bottom:10px; font-family:var(--font-body); font-weight:700; }
+  .preview-row{ display:flex; justify-content:space-between; font-size:13px; padding:5px 0; }
+  .preview-row.total{ border-top:1px solid var(--border); margin-top:6px; padding-top:10px; font-weight:700; font-size:15px; }
+  .preview-row .l{ color:var(--ink-2); }
+  .preview-row .v{ font-variant-numeric:tabular-nums; }
+
+  /* ---------- settings ---------- */
+  details.settings{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); margin-bottom:30px; }
+  details.settings > summary{ list-style:none; cursor:pointer; padding:16px 22px; display:flex; align-items:center; justify-content:space-between; font-weight:600; font-size:14.5px; }
+  details.settings > summary::-webkit-details-marker{ display:none; }
+  details.settings > summary .chev{ transition:transform .18s ease; color:var(--ink-3); }
+  details.settings[open] > summary .chev{ transform:rotate(90deg); }
+  .settings-body{ padding:4px 22px 22px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .settings-group h3{ font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); margin-bottom:10px; font-family:var(--font-body); font-weight:700; }
+  .settings-group .row{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .settings-group .row label{ font-size:13px; color:var(--ink-2); }
+  .settings-group .row input{ width:96px; border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:6px 8px; text-align:right; }
+  .tier-row{ display:grid; grid-template-columns:1fr 1fr 60px; gap:6px; margin-bottom:6px; font-size:12.5px; }
+  .tier-row input{ border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:5px 7px; width:100%; text-align:right; }
+  .settings-foot{ grid-column:1/-1; display:flex; justify-content:flex-end; gap:10px; padding-top:6px; border-top:1px solid var(--border); }
+
+  /* ---------- contacts apporteurs d'affaire (qui s'occupe du dossier chez le partenaire) ---------- */
+  .contact-chip-list{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .contact-chip-list:empty::after{ content:"Aucun contact enregistré pour l'instant."; font-size:12px; color:var(--ink-3); }
+  .contact-chip{
+    display:flex; align-items:center; gap:5px; font-size:12.5px; background:var(--surface-2); border:1px solid var(--border);
+    border-radius:999px; padding:4px 5px 4px 11px;
+  }
+  .contact-chip button{
+    border:none; background:none; color:var(--ink-3); cursor:pointer; font-size:12px; line-height:1; width:18px; height:18px;
+    border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .contact-chip button:hover{ color:#fff; background:var(--neg); }
+  .contact-add-row{ display:flex; gap:6px; }
+  .contact-add-row input{ flex:1; min-width:0; border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:6px 8px; font-size:12.5px; }
+  .form-field .inline-add{ display:flex; gap:6px; margin-top:7px; }
+  .form-field .inline-add input{ flex:1; min-width:0; border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:6px 8px; font-size:13px; }
+  .form-field .inline-add[hidden]{ display:none; }
+
+  .paid-popover{
+    position:absolute; z-index:30; background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius-md); box-shadow:var(--shadow-lg); padding:12px; width:220px;
+  }
+  .paid-popover-title{ font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); margin-bottom:6px; }
+  .paid-popover input[type="date"]{
+    width:100%; border:1px solid var(--border); background:var(--bg); border-radius:var(--radius-sm);
+    padding:7px 9px; font-size:13px; margin-bottom:10px;
+  }
+  .paid-popover-actions{ display:flex; justify-content:flex-end; gap:8px; }
+
+  /* ---------- invoice helper (Préparer facture) ---------- */
+  .invoice-modal{
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(.97); width:min(640px,92vw);
+    max-height:86vh; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-lg); z-index:31; display:flex; flex-direction:column;
+    opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease;
+  }
+  .invoice-modal.open{ opacity:1; pointer-events:auto; transform:translate(-50%,-50%) scale(1); }
+  .invoice-modal-head{ display:flex; align-items:center; justify-content:space-between; padding:18px 20px; border-bottom:1px solid var(--border); flex-shrink:0; }
+  .invoice-modal-head h2{ font-size:17px; }
+  .invoice-modal-body{ padding:18px 20px; overflow-y:auto; }
+  .invoice-modal-foot{
+    display:flex; align-items:center; justify-content:flex-end; gap:10px; padding:14px 20px;
+    border-top:1px solid var(--border); flex-shrink:0;
+  }
+  .invoice-modal-foot[hidden]{ display:none; }
+  .invoice-mark-confirm{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; font-size:12.5px;
+    color:var(--ink-2); padding:12px 20px; border-top:1px solid var(--border); background:var(--amber-soft); flex-shrink:0;
+  }
+  .invoice-mark-confirm[hidden]{ display:none; }
+  .invoice-mark-confirm .invoice-mark-names{ flex-basis:100%; text-align:right; font-weight:600; color:var(--ink); }
+  /* question « inclure les dossiers VousFinancer ? » à l'ouverture (20/11/2026) */
+  .invoice-apporteur-ask{ background:var(--amber-soft); border:1px solid var(--amber); border-radius:var(--radius-md); padding:10px 12px; margin-bottom:12px; font-size:13px; color:var(--ink); }
+  .invoice-apporteur-ask[hidden]{ display:none; }
+  .invoice-apporteur-ask .ask-names{ display:block; font-size:12px; color:var(--ink-2); margin-top:3px; }
+  .invoice-apporteur-ask .ask-actions{ display:flex; justify-content:flex-end; gap:8px; margin-top:8px; }
+  .invoice-row-billed{ font-size:10.5px; font-weight:700; color:var(--amber); white-space:nowrap; flex-shrink:0; }
+  .invoice-hint{ font-size:12.5px; color:var(--ink-3); margin-bottom:14px; }
+  .invoice-empty{ font-size:13px; color:var(--ink-3); padding:14px 0; }
+  .invoice-bulk-taux{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface-2); border-radius:var(--radius-sm);
+    padding:10px 12px; margin-bottom:12px; font-size:12.5px; color:var(--ink-2);
+  }
+  .invoice-bulk-taux[hidden]{ display:none; }
+  .invoice-bulk-taux input{ width:64px; border:1px solid var(--border); background:var(--surface); border-radius:6px; padding:5px 7px; text-align:right; }
+  .invoice-select-list{ display:flex; flex-direction:column; gap:2px; margin-bottom:16px; }
+  .invoice-row{
+    display:flex; align-items:center; gap:10px; padding:8px 6px; border-radius:var(--radius-sm); cursor:pointer;
+  }
+  .invoice-row:hover{ background:var(--surface-2); }
+  .invoice-row input[type="checkbox"]{ width:16px; height:16px; accent-color:var(--amber); flex-shrink:0; }
+  .invoice-row-name{ flex:1; font-size:13.5px; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .invoice-row-date{ font-size:11.5px; color:var(--ink-3); flex-shrink:0; background:var(--surface-2); border-radius:999px; padding:2px 8px; white-space:nowrap; }
+  .invoice-row-meta{ font-size:12px; color:var(--ink-3); flex-shrink:0; }
+  .invoice-row-taux{ display:flex; align-items:center; gap:4px; font-size:12.5px; color:var(--ink-2); flex-shrink:0; }
+  .invoice-row-taux input{ width:48px; border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:4px 6px; text-align:right; }
+  .invoice-group-sep{
+    font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-3);
+    background:var(--surface-2); border-radius:var(--radius-sm); padding:7px 10px; margin:8px 0 2px;
+  }
+  /* VousFinancer : simple trait orange à gauche (plus de fond orangé, confondu avec « À encaisser ») — 20/11/2026 */
+  .invoice-row.is-apporteur{ box-shadow:inset 3px 0 0 var(--amber); padding-left:10px; }
+  .invoice-row-partner{
+    font-size:10.5px; font-weight:700; color:var(--amber); background:var(--surface); border:1px solid var(--amber);
+    border-radius:999px; padding:1px 7px; flex-shrink:0; white-space:nowrap;
+  }
+  .invoice-taux-confirm{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--ink-2);
+    background:var(--amber-soft); border-radius:var(--radius-sm); padding:8px 10px; margin:2px 6px 6px;
+  }
+  .invoice-taux-confirm[hidden]{ display:none; }
+  .invoice-results{ border-top:1px solid var(--border); padding-top:14px; display:flex; flex-direction:column; gap:12px; }
+  .invoice-item-card{ background:var(--surface-2); border-radius:var(--radius-md); padding:12px 14px; }
+  .invoice-item-card h4{ font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); margin-bottom:8px; font-family:var(--font-body); font-weight:700; }
+  .invoice-field{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:5px 0; }
+  .invoice-field-label{ font-size:12px; color:var(--ink-3); flex-shrink:0; width:110px; }
+  .invoice-field-value{ display:flex; align-items:center; gap:8px; flex:1; min-width:0; justify-content:flex-end; }
+  .invoice-field-value span{ font-size:13px; font-variant-numeric:tabular-nums; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .btn-copy{
+    border:1px solid var(--border); background:var(--surface); color:var(--ink-2); font-size:11.5px; font-weight:600;
+    padding:4px 9px; border-radius:6px; cursor:pointer; flex-shrink:0;
+  }
+  .btn-copy:hover{ background:var(--surface-2); }
+  .btn-copy.copied{ background:var(--pos-soft); color:var(--pos); border-color:transparent; }
+
+  .invoice-comparison{ margin-top:18px; }
+  .invoice-comparison h4{ font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); margin-bottom:4px; font-family:var(--font-body); font-weight:700; }
+  .invoice-comparison-hint{ font-size:12px; color:var(--ink-3); margin-bottom:10px; }
+  .invoice-comparison table{ width:100%; border-collapse:collapse; font-size:13px; }
+  .invoice-comparison th{ text-align:right; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-3); font-weight:600; padding:0 8px 8px; border-bottom:1px solid var(--border); }
+  .invoice-comparison th:first-child{ text-align:left; }
+  .invoice-comparison td{ padding:7px 8px; border-bottom:1px solid var(--border); }
+  .invoice-comparison td.num{ text-align:right; font-variant-numeric:tabular-nums; }
+  .invoice-comparison tr.total td{ font-weight:700; border-top:1px solid var(--border); border-bottom:none; }
+  .invoice-diff-pos{ color:var(--pos); font-weight:700; }
+  .invoice-diff-neg{ color:var(--neg); font-weight:700; }
+  .invoice-diff-current{ color:var(--ink-3); font-style:italic; font-size:12px; }
+  .invoice-diff-zero{ color:var(--ink-3); }
+
+  .tax-selected-list{ display:flex; flex-direction:column; gap:4px; margin-bottom:4px; }
+  .tax-selected-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; padding:4px 2px; }
+  .tax-section-title{
+    font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); font-weight:700;
+    margin:20px 0 12px; padding-top:16px; border-top:1px solid var(--border); font-family:var(--font-body);
+  }
+  .tax-expense-form{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .tax-expense-form input, .tax-expense-form select{
+    border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:7px 9px; font-size:13px; color:var(--ink);
+  }
+  .tax-expense-form input[type="text"]{ flex:1 1 150px; min-width:120px; }
+  /* saisie intuitive de la description (suggestions des dépenses déjà saisies) — 27/11/2026 */
+  .tax-desc-wrap{ position:relative; flex:1 1 150px; min-width:120px; display:flex; }
+  .tax-desc-wrap input[type="text"]{ flex:1; width:100%; min-width:0; }
+  .tax-suggest{
+    position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:30; background:var(--surface);
+    border:1px solid var(--border); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.14); padding:4px; min-width:min(300px, 80vw);
+  }
+  .tax-suggest[hidden]{ display:none; }
+  .tax-suggest-item{
+    display:flex; align-items:center; gap:8px; width:100%; border:0; background:none; text-align:left; cursor:pointer;
+    padding:7px 9px; border-radius:6px; font:inherit; font-size:13px; color:var(--ink);
+  }
+  .tax-suggest-item.active, .tax-suggest-item:hover{ background:var(--accent-soft); }
+  .tax-suggest-item b{ color:var(--accent); }
+  .tax-suggest-name{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tax-suggest-meta{ font-size:11px; color:var(--ink-3); flex-shrink:0; white-space:nowrap; }
+  .tax-suggest-hint{ font-size:10.5px; color:var(--ink-3); padding:4px 9px 2px; }
+  .tax-expense-form input[type="number"]{ width:110px; }
+  .tax-expense-form input[type="date"]{ width:140px; }
+  .tax-expense-form select{ width:82px; }
+  .tax-expense-list{ display:flex; flex-direction:column; gap:2px; margin-bottom:10px; max-height:230px; overflow-y:auto; }
+  .tax-expense-row{ display:flex; align-items:center; gap:10px; padding:7px 6px; border-radius:var(--radius-sm); font-size:12.5px; }
+  .tax-expense-row:hover{ background:var(--surface-2); }
+  .tax-expense-date{ color:var(--ink-3); flex-shrink:0; width:72px; }
+  .tax-expense-desc{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tax-expense-amount{ color:var(--ink-2); flex-shrink:0; }
+  .tax-expense-taux{ color:var(--ink-3); flex-shrink:0; width:46px; text-align:right; }
+  .tax-expense-ded{ color:var(--amber); font-weight:600; flex-shrink:0; width:76px; text-align:right; }
+  .tax-expense-delete{
+    border:none; background:transparent; color:var(--ink-3); cursor:pointer; font-size:14px; padding:2px 8px;
+    border-radius:6px; flex-shrink:0; line-height:1.6;
+  }
+  .tax-expense-delete:hover{ background:var(--neg-soft); color:var(--neg); }
+  .tax-expense-row.is-next{ opacity:.55; }
+  /* modification d'une dépense déjà saisie (02/12/2026) */
+  .tax-expense-row.is-editable{ cursor:pointer; }
+  .tax-expense-edit{
+    border:none; background:transparent; color:var(--ink-3); cursor:pointer; font-size:13px; padding:2px 6px;
+    border-radius:6px; flex-shrink:0; line-height:1.6;
+  }
+  .tax-expense-edit:hover{ background:var(--accent-soft); color:var(--accent); }
+  .tax-expense-editrow{
+    display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 6px; border-radius:var(--radius-sm);
+    background:var(--accent-soft); border:1px solid var(--accent); margin:2px 0;
+  }
+  .tax-expense-editrow input, .tax-expense-editrow select{
+    border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:5px 7px; font-size:12.5px; color:var(--ink);
+  }
+  .tax-expense-editrow input[type="text"]{ flex:1 1 130px; min-width:110px; }
+  .tax-expense-editrow input[type="number"]{ width:95px; }
+  .tax-expense-editrow input[type="date"]{ width:135px; }
+  .tax-expense-editrow .edit-actions{ display:flex; gap:6px; margin-left:auto; }
+  .tax-next-tag{ font-size:10.5px; color:var(--ink-3); border:1px dashed var(--border); border-radius:999px; padding:1px 7px; flex-shrink:0; }
+  .tax-next-note{ font-size:12px; color:var(--ink-3); margin:-4px 4px 8px; }
+  /* ---------- clôture de la déclaration mensuelle + historique ---------- */
+  .tax-close{ margin-top:16px; padding-top:14px; border-top:1px solid var(--border); }
+  .tax-close-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .tax-close-row label{ font-size:12.5px; color:var(--ink-2); }
+  .tax-close-row select{ border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:7px 9px; font-size:13px; color:var(--ink); }
+  .tax-close-row .btn{ margin-left:auto; }
+  .tax-close-hint{ font-size:12px; color:var(--ink-3); margin-top:6px; }
+  .tax-confirm{ margin-top:10px; background:var(--amber-soft); border:1px solid var(--amber); border-radius:var(--radius-md); padding:10px 12px; font-size:13px; color:var(--ink); }
+  .tax-confirm.danger{ background:var(--neg-soft); border-color:var(--neg); }
+  .tax-confirm-actions{ display:flex; justify-content:flex-end; gap:8px; margin-top:8px; }
+  .btn-danger{ background:var(--neg); color:#fff; border-color:var(--neg); }
+  .tax-history{ margin-top:16px; }
+  .tax-history > details > summary{ cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); font-weight:700; padding:8px 0; list-style:none; }
+  .tax-history > details > summary::-webkit-details-marker{ display:none; }
+  .tax-history > details > summary::before{ content:"▸ "; }
+  .tax-history > details[open] > summary::before{ content:"▾ "; }
+  .tax-hist-year{ display:flex; align-items:center; gap:8px; font-weight:700; font-size:13px; padding:8px 4px 4px; border-bottom:1px solid var(--border); }
+  .tax-hist-year .tax-hist-sum{ margin-left:auto; font-weight:500; color:var(--ink-3); font-size:12px; }
+  .tax-hist-row{ display:flex; align-items:center; gap:8px; padding:7px 4px; font-size:12.5px; border-bottom:1px solid var(--border); }
+  .tax-hist-month{ font-weight:600; width:110px; flex-shrink:0; }
+  .tax-hist-info{ flex:1; min-width:0; color:var(--ink-2); }
+  .tax-hist-info small{ display:block; color:var(--ink-3); font-size:11px; }
+  .tax-hist-row .btn{ padding:3px 9px; font-size:12px; }
+  .tax-hist-detail{ padding:4px 0 8px 26px; }
+  .tax-hist-detail .tax-expense-row{ padding:4px 6px; font-size:12px; }
+  .tax-hist-foot{ display:flex; justify-content:flex-end; margin-top:10px; }
+  .tax-hist-empty{ font-size:12.5px; color:var(--ink-3); padding:6px 2px; }
+  .tax-total-line{
+    display:flex; align-items:center; justify-content:space-between; font-size:13px; color:var(--ink-2);
+    padding:10px 2px; border-top:1px solid var(--border);
+  }
+  .tax-net-due .invoice-item-card{ background:var(--amber-soft); }
+  .tax-net-credit .invoice-item-card{ background:var(--pos-soft); }
+  .tax-net-credit .invoice-item-card h4{ color:var(--pos); }
+  /* total TVA déductible : information prioritaire (à reporter sur la déclaration de TVA) */
+  .tax-ded-main{ margin-top:12px; }
+  .tax-ded-main .invoice-item-card{ background:var(--accent-soft); border:1px solid var(--accent); }
+  .tax-ded-main .invoice-item-card h4{ color:var(--accent); }
+  .tax-ded-main .invoice-field-value > span{ font-size:20px; font-weight:800; color:var(--accent); }
+  /* TVA nette : simple information, plus discrète */
+  .tax-ded-exact{ font-size:12px; color:var(--ink-3); margin:6px 4px 0; }
+  .tax-ded-exact strong{ color:var(--ink-2); }
+  .tax-net-info{ margin-top:12px; background:var(--surface-2); border-radius:var(--radius-md); padding:10px 14px; }
+  .tax-net-title{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-3); }
+  .tax-net-info.is-credit .tax-net-title{ color:var(--pos); }
+  .tax-net-amount{ font-size:17px; font-weight:700; color:var(--ink-2); margin-top:4px; }
+  .tax-net-detail{ font-size:12px; color:var(--ink-3); margin-top:2px; }
+
+  .toast-stack{ position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:40; display:flex; flex-direction:column; gap:8px; align-items:center; }
+  .toast{ background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:999px; font-size:13px; box-shadow:var(--shadow-lg); opacity:0; transform:translateY(6px); transition:all .18s ease; }
+  .toast.show{ opacity:1; transform:translateY(0); }
+
+  footer.note{ text-align:center; color:var(--ink-3); font-size:12px; margin-top:10px; }
+
+  @media (max-width:980px){
+    .kpi-grid{ grid-template-columns:repeat(2,1fr); }
+    .status-row{ grid-template-columns:1fr; }
+    .panels{ grid-template-columns:1fr; }
+    .settings-body{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+
+  /* ---------- login ---------- */
+  .app{ display:none; }
+  .app.ready{ display:block; }
+  .login-overlay{
+    position:fixed; inset:0; background:var(--bg); display:flex; align-items:center; justify-content:center;
+    padding:20px; z-index:50;
+  }
+  .login-overlay[hidden]{ display:none; }
+  .login-card{
+    width:100%; max-width:360px; background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); padding:28px 26px;
+  }
+  .login-card .brand{ justify-content:center; margin-bottom:20px; }
+  .login-error{ color:var(--neg); font-size:12.5px; min-height:16px; margin-top:10px; }
+  .login-hint{ color:var(--ink-3); font-size:12px; margin-top:14px; text-align:center; }
+  .btn-block{ width:100%; justify-content:center; }
+  .btn[disabled]{ opacity:.6; cursor:not-allowed; }
+</style>
+</head>
+<body>
+
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGradLogin" x1="2" y1="2" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" style="stop-color:var(--accent)"></stop>
+              <stop offset="100%" style="stop-color:var(--accent-2)"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="42" height="42" rx="11" fill="url(#logoGradLogin)"></rect>
+          <g stroke="var(--accent-ink)" stroke-linecap="round">
+            <circle cx="13.6" cy="27" r="5.4" fill="none" stroke-width="2.8"></circle>
+            <line x1="18.8" y1="27" x2="29" y2="27" stroke-width="2.8"></line>
+            <line x1="24" y1="27" x2="24" y2="31.2" stroke-width="2.4"></line>
+            <line x1="28" y1="27" x2="28" y2="30" stroke-width="2.4"></line>
+          </g>
+          <g fill="var(--accent-ink)">
+            <rect x="23" y="19" width="2.6" height="5" rx="1.3"></rect>
+            <rect x="27.6" y="15" width="2.6" height="9" rx="1.3"></rect>
+            <rect x="32.2" y="10.5" width="2.6" height="13.5" rx="1.3"></rect>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Registre de rémunération</h1>
+        <div class="sub">Arthurimmo &middot; auto-entrepreneur</div>
+      </div>
+    </div>
+    <form id="loginForm">
+      <div class="form-field full">
+        <label for="loginEmail">Adresse e-mail</label>
+        <input type="email" id="loginEmail" autocomplete="username" required>
+      </div>
+      <div class="form-field full" style="margin-top:12px;">
+        <label for="loginPassword">Mot de passe</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required>
+      </div>
+      <div class="login-error" id="loginError"></div>
+      <button class="btn btn-primary btn-block" type="submit" id="btnLoginSubmit" style="margin-top:10px;">Se connecter</button>
+    </form>
+    <div class="login-hint">Accès réservé &mdash; connecte-toi avec ton compte Arthurimmo.</div>
+  </div>
+</div>
+
+<div class="app" id="appRoot">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="2" y1="2" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" style="stop-color:var(--accent)"></stop>
+              <stop offset="100%" style="stop-color:var(--accent-2)"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="42" height="42" rx="11" fill="url(#logoGrad)"></rect>
+          <g stroke="var(--accent-ink)" stroke-linecap="round">
+            <circle cx="13.6" cy="27" r="5.4" fill="none" stroke-width="2.8"></circle>
+            <line x1="18.8" y1="27" x2="29" y2="27" stroke-width="2.8"></line>
+            <line x1="24" y1="27" x2="24" y2="31.2" stroke-width="2.4"></line>
+            <line x1="28" y1="27" x2="28" y2="30" stroke-width="2.4"></line>
+          </g>
+          <g fill="var(--accent-ink)">
+            <rect x="23" y="19" width="2.6" height="5" rx="1.3"></rect>
+            <rect x="27.6" y="15" width="2.6" height="9" rx="1.3"></rect>
+            <rect x="32.2" y="10.5" width="2.6" height="13.5" rx="1.3"></rect>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Registre de rémunération</h1>
+        <div class="sub">Arthurimmo &middot; auto-entrepreneur</div>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <span class="sync-pill" id="syncPill"><span class="sync-dot"></span><span id="syncLabel">Connexion…</span></span>
+      <div class="field-inline">
+        <label for="yearSelect">Année</label>
+        <select id="yearSelect"></select>
+      </div>
+      <button class="btn btn-primary" id="btnNew">+ Nouveau dossier</button>
+      <button class="btn btn-green" id="btnInvoiceHelperTop">🧾 Préparer facture</button>
+      <button class="btn btn-amber" id="btnTaxHelperTop">🏛️ Impôts</button>
+      <button class="btn btn-ghost btn-sm" id="btnLogout" title="Se déconnecter">Déconnexion</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="status-row" id="statusRow"></section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="card net-summary-card" id="netSummaryCard">
+      <div class="net-summary-main">
+        <div class="net-summary-label">Net réel encaissé (après TVA &amp; URSSAF)</div>
+        <div class="net-summary-values">
+          <span class="net-summary-annuel num" id="netReelAnnuel"></span>
+          <span class="net-summary-mensuel num" id="netReelMensuel"></span>
+        </div>
+      </div>
+      <label class="net-summary-toggle">
+        <input type="checkbox" id="toggleIncludeAttente" checked>
+        <span>Inclure les dossiers en attente</span>
+      </label>
+    </section>
+
+    <section class="panels">
+      <div class="card">
+        <div class="card-head">
+          <h2>Facturation par mois notaire</h2>
+          <div class="chart-head-right">
+            <div class="field-inline">
+              <label for="compareYearSelect">Comparer à</label>
+              <select id="compareYearSelect"></select>
+            </div>
+            <div class="legend" id="chartLegend"></div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg class="chart-svg" id="chartSvg" viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="chart-tooltip" id="chartTooltip"></div>
+        </div>
+        <div class="hint" style="margin-top:8px;">Le taux automatique (53 / 55 / 60&nbsp;%) s'applique au cumul TTC signé dans chaque mois notaire.</div>
+      </div>
+
+      <div class="card">
+        <div class="gauge-block">
+          <div class="gauge-top"><span class="t">Objectif net annuel</span>
+            <button type="button" class="obj-edit-trigger" id="objEditBtn" title="Modifier l'objectif"><span class="v" id="objTarget"></span><span class="obj-pencil" aria-hidden="true">✎</span></button></div>
+          <div class="hint" id="objTargetMensuel" style="margin:-4px 0 8px;"></div>
+          <div class="obj-edit" id="objEdit" hidden>
+            <label>Annuel <input type="text" inputmode="numeric" id="objEditAnnuel"> €</label>
+            <label>Mensuel <input type="text" inputmode="numeric" id="objEditMensuel"> €</label>
+            <div class="obj-edit-actions">
+              <button type="button" class="btn btn-sm" id="objEditCancel">Annuler</button>
+              <button type="button" class="btn btn-sm btn-primary" id="objEditSave">Enregistrer</button>
+            </div>
+          </div>
+          <div class="bar-track"><div class="bar-fill pos" id="objFill"></div></div>
+          <div class="gauge-sub"><span id="objNow"></span><span id="objStatus"></span></div>
+          <div class="sim-row">
+            Ventes à faire si honoraires de
+            <input type="text" inputmode="numeric" id="simHonoraires" value="5 000">
+            <span>€ :</span> <b id="simResult" class="num"></b>
+          </div>
+        </div>
+        <div class="gauge-block">
+          <div class="gauge-top"><span class="t">Plafond auto-entrepreneur</span><span class="v" id="plafondPct"></span></div>
+          <div class="bar-track"><div class="bar-fill" id="plafondFill"></div></div>
+          <div class="gauge-sub-stack">
+            <div class="stack-item">
+              <span class="stack-primary" id="plafondUsedTTC"></span>
+              <span class="stack-secondary" id="plafondUsedHT"></span>
+            </div>
+            <div class="stack-item align-right">
+              <span class="stack-primary" id="plafondLeftTTC"></span>
+              <span class="stack-secondary" id="plafondLeftHT"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dossiers-card">
+      <div class="dossiers-head">
+        <div class="tabs-actions">
+          <div class="tabs" id="tabs">
+            <button class="tab active" data-tab="attente">En attente</button>
+            <button class="tab" data-tab="paye">Payés</button>
+            <button class="tab" data-tab="tous">Tous</button>
+          </div>
+          <button class="btn btn-green btn-sm" id="btnInvoiceHelperTable">🧾 Préparer facture</button>
+        </div>
+        <div class="search-row">
+          <div class="field-inline sort-field">
+            <label for="sortSelect">Trier par</label>
+            <select id="sortSelect">
+              <option value="createdAt_desc">Activité (plus récente)</option>
+              <option value="createdAt_asc">Activité (plus ancienne)</option>
+              <option value="dateNotaire_desc">Date notaire (récent → ancien)</option>
+              <option value="dateNotaire_asc">Date notaire (ancien → récent)</option>
+              <option value="honoraires_desc">Montant (élevé → faible)</option>
+              <option value="honoraires_asc">Montant (faible → élevé)</option>
+              <option value="nom_asc">Nom (A → Z)</option>
+              <option value="nom_desc">Nom (Z → A)</option>
+            </select>
+          </div>
+          <input type="search" id="searchInput" placeholder="Rechercher un dossier…">
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="dossiers">
+          <thead>
+            <tr>
+              <th>Dossier</th>
+              <th>Statut</th>
+              <th>Mois notaire</th>
+              <th class="num">Honoraires TTC</th>
+              <th class="num">Taux</th>
+              <th class="num">Net à percevoir</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card apporteurs-card" id="apporteursCard" hidden>
+      <div class="card-head">
+        <h2>Apporteurs d'affaire</h2>
+        <div class="hint">Déjà compté dans ton objectif annuel et ton plafond auto-entrepreneur</div>
+      </div>
+      <div class="table-scroll">
+        <table class="dossiers" id="apporteursTable">
+          <thead>
+            <tr>
+              <th>Partenaire</th>
+              <th class="num">Dossiers</th>
+              <th class="num">Honoraires TTC</th>
+              <th class="num">Net à percevoir</th>
+            </tr>
+          </thead>
+          <tbody id="apporteursBody"></tbody>
+          <tfoot id="apporteursFoot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <details class="settings">
+      <summary>Paramètres &amp; barème <span class="chev">›</span></summary>
+      <div class="settings-body">
+        <div class="settings-group">
+          <h3>Taxes &amp; cotisations</h3>
+          <div class="row"><label>TVA</label><input type="number" id="cfgTva" step="0.1"> %</div>
+          <div class="row"><label>Participation</label><input type="number" id="cfgParticipation" step="0.1"> %</div>
+          <div class="row"><label>URSSAF</label><input type="number" id="cfgUrssaf" step="0.01"> %</div>
+        </div>
+        <div class="settings-group">
+          <h3>Objectifs &amp; plafond</h3>
+          <div class="row"><label>Objectif net annuel</label><input type="number" id="cfgObjectif" step="500"> €</div>
+          <div class="row"><label>Objectif net mensuel</label><input type="number" id="cfgObjectifMensuel" step="50"> €</div>
+          <div class="row"><label>Plafond auto-entrepreneur HT</label><input type="number" id="cfgPlafond" step="100"> €</div>
+        </div>
+        <div class="settings-group">
+          <h3>Barème du taux automatique (TTC mensuel)</h3>
+          <div class="tier-row" style="color:var(--ink-3); font-weight:600;"><span>Seuil bas</span><span>Seuil haut</span><span>Taux</span></div>
+          <div id="tierRows"></div>
+        </div>
+        <div class="settings-group">
+          <h3>Contacts apporteurs d'affaire</h3>
+          <div class="hint">Qui s'occupe de tes dossiers chez les partenaires (ex. VousFinancer). Ajouté ou supprimé immédiatement, sans besoin d'enregistrer.</div>
+          <div class="contact-chip-list" id="contactChipList"></div>
+          <div class="contact-add-row">
+            <input type="text" id="cfgContactNew" placeholder="Nom du nouveau contact">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnAddContactSettings">Ajouter</button>
+          </div>
+        </div>
+        <div class="settings-foot">
+          <span class="hint" id="settingsSaved" style="align-self:center;"></span>
+          <button class="btn btn-primary btn-sm" id="btnSaveSettings">Enregistrer les paramètres</button>
+        </div>
+      </div>
+    </details>
+
+    <footer class="note">Les données sont synchronisées automatiquement sur tous tes appareils connectés à ce lien.</footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Nouveau dossier</h2>
+    <button class="btn btn-ghost btn-sm" id="btnCloseDrawer" aria-label="Fermer">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div class="form-grid">
+      <div class="form-field full">
+        <label for="fNom">Nom du dossier</label>
+        <input type="text" id="fNom" placeholder="ex. DUPONT / MARTIN">
+      </div>
+      <div class="form-field full">
+        <label>Type de dossier</label>
+        <div class="radio-group" id="typeGroup">
+          <label><input type="radio" name="type" value="NORMAL" checked><span>Normal</span></label>
+          <label><input type="radio" name="type" value="APPORTEUR"><span>VousFinancer</span></label>
+          <label><input type="radio" name="type" value="PRIME"><span>Prime</span></label>
+        </div>
+      </div>
+      <div class="form-field full" id="partenaireField" style="display:none;">
+        <label for="fPartenaire">Partenaire / apporteur d'affaire</label>
+        <input type="text" id="fPartenaire" placeholder="ex. VousFinancer">
+      </div>
+      <div class="form-field full" id="contactField" style="display:none;">
+        <label for="fContact">Qui s'occupe du dossier chez eux</label>
+        <select id="fContact"></select>
+        <div class="inline-add" id="contactAddRow" hidden>
+          <input type="text" id="fContactNew" placeholder="Nom du nouveau contact">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnAddContactInline">Ajouter</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCancelContactInline">Annuler</button>
+        </div>
+      </div>
+      <div class="form-field full" id="avancementField" style="display:none;">
+        <label for="fAvancement">Avancement du dossier</label>
+        <select id="fAvancement">
+          <option value="depose">Dossier déposé</option>
+          <option value="accord">Accord de prêt</option>
+          <option value="offre">Offre de prêt</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="fStatut">Statut</label>
+        <select id="fStatut">
+          <option value="En attente">En attente</option>
+          <option value="Payé">Payé</option>
+          <option value="Abandon">Abandon</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="fHonoraires">Honoraires TTC (€)</label>
+        <input type="number" id="fHonoraires" step="1" min="0">
+      </div>
+      <div class="form-field">
+        <label for="fDateNotaire">Date notaire</label>
+        <input type="date" id="fDateNotaire">
+      </div>
+      <div class="form-field">
+        <label for="fDateEncaissement" style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+          <span>Date encaissement</span>
+          <span style="display:flex; align-items:center; gap:5px; text-transform:none; letter-spacing:0; font-weight:500; font-size:11.5px; color:var(--ink-2); cursor:pointer;">
+            <input type="checkbox" id="fEncaissementDiff" style="width:auto; margin:0;"> différente
+          </span>
+        </label>
+        <input type="date" id="fDateEncaissement" disabled>
+      </div>
+      <div class="form-field full" id="tauxField">
+        <label for="fTaux">Taux appliqué</label>
+        <select id="fTaux">
+          <option value="AUTO">Automatique (barème)</option>
+          <option value="0.53">53 %</option>
+          <option value="0.55">55 %</option>
+          <option value="0.6">60 %</option>
+          <option value="1">100 %</option>
+          <option value="custom">Personnalisé…</option>
+        </select>
+      </div>
+      <div class="form-field full" id="tauxCustomField" style="display:none;">
+        <label for="fTauxCustom">Taux personnalisé (%)</label>
+        <input type="number" id="fTauxCustom" step="1" min="0" max="100">
+      </div>
+    </div>
+
+    <div class="preview" id="preview"></div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-danger" id="btnDelete" style="display:none;">Supprimer</button>
+    <div style="display:flex; gap:8px; margin-left:auto;">
+      <button class="btn" id="btnCancel">Annuler</button>
+      <button class="btn btn-primary" id="btnSave">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="invoiceScrim"></div>
+<div class="invoice-modal" id="invoiceModal" role="dialog" aria-modal="true" aria-labelledby="invoiceModalTitle">
+  <div class="invoice-modal-head">
+    <h2 id="invoiceModalTitle">🧾 Préparer facture</h2>
+    <button class="btn btn-ghost btn-sm" id="btnCloseInvoice" aria-label="Fermer">✕</button>
+  </div>
+  <div class="invoice-modal-body">
+    <div class="invoice-hint">Coche les dossiers « En attente » que tu vas facturer ce mois-ci — le détail à recopier dans Indy (Nom de l'item, Description, Prix unitaire HT) apparaît juste en dessous. La ligne « Participation 3 % » se calcule automatiquement sur l'ensemble de la sélection.</div>
+    <div class="invoice-bulk-taux" id="invoiceBulkTaux" hidden>
+      <span>Appliquer un taux à toute la sélection :</span>
+      <input type="number" id="invoiceBulkTauxInput" step="1" min="0" max="100" placeholder="%">
+      <button class="btn btn-sm" id="btnApplyBulkTaux">Appliquer</button>
+    </div>
+    <div class="invoice-apporteur-ask" id="invoiceApporteurAsk" hidden></div>
+    <div class="invoice-select-list" id="invoiceSelectList"></div>
+    <div class="invoice-results" id="invoiceResults"></div>
+    <div class="invoice-comparison" id="invoiceComparison"></div>
+  </div>
+  <div class="invoice-mark-confirm" id="invoiceMarkConfirm" hidden>
+    <span>Surligner ces dossiers dans le tableau pour penser à cliquer « ✓ Payé » dès que l'argent est reçu&nbsp;?</span>
+    <span class="invoice-mark-names" id="invoiceMarkNames"></span>
+    <button type="button" class="btn btn-sm btn-ghost" id="btnMarkInvoicedNo">Non</button>
+    <button type="button" class="btn btn-sm btn-primary" id="btnMarkInvoicedYes">Oui, les surligner</button>
+  </div>
+  <div class="invoice-modal-foot" id="invoiceModalFoot">
+    <button type="button" class="btn btn-sm btn-primary" id="btnMarkInvoiced">✓ J'ai envoyé cette facture</button>
+  </div>
+</div>
+
+<div class="scrim" id="taxScrim"></div>
+<div class="invoice-modal" id="taxModal" role="dialog" aria-modal="true" aria-labelledby="taxModalTitle">
+  <div class="invoice-modal-head">
+    <h2 id="taxModalTitle">🏛️ Impôts</h2>
+    <button class="btn btn-ghost btn-sm" id="btnCloseTax" aria-label="Fermer">✕</button>
+  </div>
+  <div class="invoice-modal-body">
+    <div class="invoice-hint">Reprend la sélection actuelle de « Préparer facture » pour le montant HT et la TVA collectée à déclarer à l'URSSAF. Ajoute tes dépenses professionnelles (montant TTC vu sur ton compte pro) pour calculer la TVA déductible.</div>
+    <div id="taxSelectionSummary"></div>
+    <h3 class="tax-section-title">Dépenses professionnelles (TVA déductible)</h3>
+    <div class="tax-expense-form">
+      <div class="tax-desc-wrap">
+        <input type="text" id="taxExpDesc" placeholder="Description (optionnel)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="taxExpSuggest">
+        <div class="tax-suggest" id="taxExpSuggest" role="listbox" hidden></div>
+      </div>
+      <input type="number" id="taxExpMontant" placeholder="Montant TTC" step="0.01" min="0">
+      <select id="taxExpTaux">
+        <option value="20">20 %</option>
+        <option value="10">10 %</option>
+        <option value="5.5">5,5 %</option>
+        <option value="2.1">2,1 %</option>
+      </select>
+      <input type="date" id="taxExpDate">
+      <button type="button" class="btn btn-sm btn-primary" id="btnAddExpense">Ajouter</button>
+    </div>
+    <div class="tax-expense-list" id="taxExpenseList"></div>
+    <div class="tax-totals" id="taxTotals"></div>
+    <div class="tax-close" id="taxClose"></div>
+    <div class="tax-history" id="taxHistory"></div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- config & seed data ---------------- */
+  var DEFAULT_SETTINGS = {
+    tva: 0.20,
+    participation: 0.03,
+    urssaf: 0.27940000000000004, // taux réel de prélèvement URSSAF tout confondu (cotisations + CFP + CCI/CMA + versement libératoire) vérifié sur la déclaration d'août 2026
+    objectifAnnuel: 42000,
+    plafond: 83600,
+    seuils: [
+      { bas: 0, haut: 16999, taux: 0.53 },
+      { bas: 17000, haut: 24999, taux: 0.55 },
+      { bas: 25000, haut: 99999999, taux: 0.60 }
+    ],
+    contactsApporteur: [] // la liste réelle est dans Firestore (config/settings) — aucun nom dans le code (16/12/2026)
+  };
+
+
+  var MOIS_FR = ["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Août","Sep","Oct","Nov","Déc"];
+  var MOIS_FR_LONG = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  var euro = new Intl.NumberFormat('fr-FR', { style:'currency', currency:'EUR', maximumFractionDigits:0 });
+  var euro2 = new Intl.NumberFormat('fr-FR', { style:'currency', currency:'EUR', maximumFractionDigits:2 });
+  // affiche les centimes uniquement quand le montant n'est pas un nombre rond
+  // (5 000 € mais 806,40 €), pour rester lisible sans perdre en précision
+  function euroSmart(n){
+    n = n || 0;
+    var hasCents = Math.round(n*100) % 100 !== 0;
+    return hasCents ? euro2.format(n) : euro.format(n);
+  }
+
+  function uid(){ return 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function parseThousands(str){ return Number(String(str||'').replace(/[^\d]/g,'')) || 0; }
+  function formatThousands(n){ return Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g,' '); }
+  function monthKey(iso){ return iso ? iso.slice(0,7) : null; }
+  function clamp(n,a,b){ return Math.max(a, Math.min(b,n)); }
+
+  /* ---------------- state ---------------- */
+  var state = {
+    settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+    dossiers: [],
+    depenses: [],
+    declarations: [], // déclarations de TVA mensuelles clôturées (collection « declarations »)
+    year: 2026,
+    compareYear: null, // null = pas encore initialisé ; 'none' = comparaison désactivée ; sinon un millésime (number)
+    tab: 'attente',
+    search: '',
+    editingId: null,
+    db: null,
+    dbReady: false,
+    includeAttente: true,
+    sortKey: 'createdAt_desc'
+  };
+
+  // état de l'outil « Préparer facture » — remis à zéro à chaque ouverture,
+  // c'est un espace de travail pour une session de facturation, pas une donnée persistée.
+  var invoiceHelper = {
+    selected: {},      // id -> true
+    tauxOverride: {}   // id -> taux en % tel que tapé dans l'aide à la facturation
+  };
+
+  /* ---------------- calculation engine ---------------- */
+  function tierRateFor(ttcMonthTotal, seuils){
+    for (var i=0;i<seuils.length;i++){
+      if (ttcMonthTotal >= seuils[i].bas && ttcMonthTotal <= seuils[i].haut) return seuils[i].taux;
+    }
+    return seuils[seuils.length-1].taux;
+  }
+
+  // Cumul TTC par mois notaire, uniquement sur les dossiers NORMAL inclus (hors Abandon)
+  function monthlyAutoRates(dossiers, settings){
+    var totals = {};
+    dossiers.forEach(function(d){
+      if (d.type !== 'NORMAL' || d.statut === 'Abandon' || !d.dateNotaire) return;
+      var k = monthKey(d.dateNotaire);
+      totals[k] = (totals[k]||0) + Number(d.honoraires||0);
+    });
+    var rates = {};
+    Object.keys(totals).forEach(function(k){ rates[k] = tierRateFor(totals[k], settings.seuils); });
+    return { totals: totals, rates: rates };
+  }
+
+  function computeDossier(d, autoRates, settings){
+    var ttc = Number(d.honoraires) || 0;
+    var caHT = ttc / (1 + settings.tva);
+    var taux;
+    if (d.type === 'NORMAL'){
+      taux = (d.taux === 'AUTO' || d.taux === null || d.taux === undefined)
+        ? (autoRates.rates[monthKey(d.dateNotaire)] || settings.seuils[0].taux)
+        : Number(d.taux);
+    } else {
+      // PRIME / APPORTEUR : taux libre, pas de palier automatique
+      taux = (d.taux === 'AUTO' || d.taux === null || d.taux === undefined) ? 1 : Number(d.taux);
+    }
+    var commissionBrute = caHT * taux;
+    var participationEUR = (d.type === 'NORMAL') ? commissionBrute * settings.participation : 0;
+    var commissionNette = commissionBrute - participationEUR;
+    // TVA et URSSAF calculées au centime près (l'arrondi à l'euro n'existe que sur la déclaration URSSAF
+    // globale mensuelle, pas dossier par dossier — l'appliquer par dossier fausserait le montant réel perçu,
+    // surtout sur les petits dossiers).
+    var tvaCommission = commissionNette * settings.tva;
+    var totalFactureTTC = commissionNette + tvaCommission;
+    var urssafMontant = commissionNette * settings.urssaf;
+    var netAPercevoir = commissionNette - urssafMontant;
+    return {
+      caHT: caHT, taux: taux, commissionBrute: commissionBrute, participationEUR: participationEUR,
+      commissionNette: commissionNette, tvaCommission: tvaCommission, totalFactureTTC: totalFactureTTC,
+      urssafMontant: urssafMontant, netAPercevoir: netAPercevoir
+    };
+  }
+
+  function yearDossiers(){
+    return state.dossiers.filter(function(d){
+      return d.dateNotaire && Number(d.dateNotaire.slice(0,4)) === state.year;
+    });
+  }
+
+  function includedDossiers(list){
+    return list.filter(function(d){ return d.statut !== 'Abandon'; });
+  }
+
+  /* ---------------- rendering ---------------- */
+  function render(){
+    var all = yearDossiers();
+    var autoRates = monthlyAutoRates(all, state.settings);
+    var included = includedDossiers(all);
+    var computed = included.map(function(d){ return { d:d, c: computeDossier(d, autoRates, state.settings) }; });
+
+    renderStatusRow(all);
+    renderKPIs(computed, all);
+    populateCompareYearSelect();
+    renderChart(all, autoRates);
+    renderGauges(computed);
+    renderTable(all, autoRates);
+    renderApporteurs(computed);
+    populateYearSelect();
+  }
+
+  function renderApporteurs(computed){
+    var apporteurs = computed.filter(function(x){ return x.d.type==='APPORTEUR'; });
+    var card = document.getElementById('apporteursCard');
+    if (!apporteurs.length){ card.hidden = true; return; }
+    card.hidden = false;
+
+    var byPartner = {};
+    apporteurs.forEach(function(x){
+      var key = (x.d.partenaire || 'Sans nom').trim() || 'Sans nom';
+      if (!byPartner[key]) byPartner[key] = { count:0, ttc:0, net:0 };
+      byPartner[key].count += 1;
+      byPartner[key].ttc += Number(x.d.honoraires)||0;
+      byPartner[key].net += x.c.netAPercevoir;
+    });
+
+    var names = Object.keys(byPartner).sort(function(a,b){ return byPartner[b].net - byPartner[a].net; });
+    document.getElementById('apporteursBody').innerHTML = names.map(function(name){
+      var p = byPartner[name];
+      return '<tr><td>'+escapeHTML(name)+'</td><td class="num">'+p.count+'</td>'+
+        '<td class="num">'+euroSmart(p.ttc)+'</td><td class="num">'+euro2.format(p.net)+'</td></tr>';
+    }).join('');
+
+    var totalCount = apporteurs.length;
+    var totalTtc = sum(apporteurs, function(x){ return Number(x.d.honoraires)||0; });
+    var totalNet = sum(apporteurs, function(x){ return x.c.netAPercevoir; });
+    document.getElementById('apporteursFoot').innerHTML =
+      '<tr><td>Total</td><td class="num">'+totalCount+'</td>'+
+      '<td class="num">'+euroSmart(totalTtc)+'</td><td class="num">'+euro2.format(totalNet)+'</td></tr>';
+  }
+
+  function renderStatusRow(all){
+    var paye = all.filter(function(d){ return d.statut==='Payé'; }).length;
+    var attente = all.filter(function(d){ return d.statut==='En attente'; }).length;
+    var annule = all.filter(function(d){ return d.statut==='Abandon'; }).length;
+    document.getElementById('statusRow').innerHTML =
+      tile('paye','Dossiers payés',paye) + tile('attente','Dossiers en attente',attente) + tile('annule','Dossiers annulés',annule);
+    function tile(cls,label,count){
+      return '<div class="status-tile '+cls+'"><span class="dot"></span><div><div class="count num">'+count+'</div><div class="label">'+label+'</div></div></div>';
+    }
+  }
+
+  function sum(arr, fn){ return arr.reduce(function(a,x){ return a + fn(x); }, 0); }
+
+  function renderKPIs(computed, all){
+    var caTTC = sum(computed, function(x){ return Number(x.d.honoraires)||0; });
+    var commissionFactureeTTC = sum(computed, function(x){ return x.c.totalFactureTTC; });
+    var commissionNette = sum(computed, function(x){ return x.c.commissionNette; });
+    var urssaf = sum(computed, function(x){ return x.c.urssafMontant; });
+    var tva = sum(computed, function(x){ return x.c.tvaCommission; });
+    var netTotal = sum(computed, function(x){ return x.c.netAPercevoir; });
+    var enAttente = computed.filter(function(x){ return x.d.statut==='En attente'; });
+    var resteAFacturer = sum(enAttente, function(x){ return x.c.totalFactureTTC; });
+    var netAttente = sum(enAttente, function(x){ return x.c.netAPercevoir; });
+
+    var tiles = [
+      { label:"Chiffre d'affaires TTC", value: euro.format(caTTC) },
+      { label:"Commission facturée TTC", value: euro.format(commissionFactureeTTC) },
+      { label:"Commission nette HT", value: euro.format(commissionNette) },
+      { label:"URSSAF à payer", value: euro.format(urssaf), tone:'warn' },
+      { label:"TVA collectée", value: euro.format(tva) },
+      { label:"Nombre de transactions", value: computed.length },
+      { label:"Reste à facturer (TTC)", value: euro.format(resteAFacturer) },
+      { label:"Net à percevoir (en attente)", value: euro.format(netAttente), tone:'pos' }
+    ];
+    document.getElementById('kpiGrid').innerHTML = tiles.map(function(t){
+      return '<div class="kpi-tile"><div class="label">'+t.label+'</div><div class="value num'+(t.tone?' '+ (t.tone==='pos'?'accent':'') :'')+'" style="'+(t.tone==='warn'?'color:var(--warn)':(t.tone==='pos'?'color:var(--pos)':''))+'">'+t.value+'</div></div>';
+    }).join('');
+
+    // net réel encaissé (après TVA & URSSAF) — bascule pour inclure ou non les dossiers en attente
+    var netReelScope = state.includeAttente ? computed : computed.filter(function(x){ return x.d.statut==='Payé'; });
+    var netReelAnnuel = sum(netReelScope, function(x){ return x.c.netAPercevoir; });
+    document.getElementById('netReelAnnuel').textContent = euro2.format(netReelAnnuel);
+    document.getElementById('netReelMensuel').textContent = 'soit ' + euro2.format(netReelAnnuel/12) + ' / mois en moyenne sur l\'année';
+
+    // objectif
+    var settings = state.settings;
+    var pct = clamp(netTotal / settings.objectifAnnuel, 0, 1.4);
+    document.getElementById('objTarget').textContent = euro.format(settings.objectifAnnuel);
+    document.getElementById('objTargetMensuel').textContent = 'soit ' + euro.format(settings.objectifAnnuel/12) + ' / mois';
+    document.getElementById('objFill').style.width = (Math.min(pct,1)*100)+'%';
+    document.getElementById('objNow').textContent = euro2.format(netTotal) + ' net à date';
+    var diff = netTotal - settings.objectifAnnuel;
+    var mensuel = netTotal/12;
+    if (diff >= 0){
+      document.getElementById('objStatus').innerHTML = '<span style="color:var(--pos); font-weight:600;">dépassé de +'+euro.format(diff)+'</span>';
+    } else {
+      document.getElementById('objStatus').innerHTML = 'reste '+euro.format(-diff);
+    }
+
+    // simulateur nb de ventes
+    var coeff = (1/(1+settings.tva)) * settings.seuils[0].taux * (1-settings.participation) * (1-settings.urssaf);
+    var simInput = parseThousands(document.getElementById('simHonoraires').value) || 5000;
+    var netParVente = simInput * coeff;
+    var simResultEl = document.getElementById('simResult');
+    var ratio = Math.abs(diff) / netParVente;
+    var ratioTxt = ratio.toLocaleString('fr-FR', { minimumFractionDigits:1, maximumFractionDigits:1 });
+    if (diff >= 0){
+      simResultEl.textContent = 'équivalent de ' + ratioTxt + ' vente(s) d\'avance';
+    } else {
+      simResultEl.textContent = ratioTxt + ' vente(s) restante(s) pour l\'atteindre';
+    }
+
+    // plafond
+    var plafondPct = clamp(commissionNette / settings.plafond, 0, 1.4);
+    document.getElementById('plafondPct').textContent = (plafondPct*100).toFixed(1)+' %';
+    document.getElementById('plafondFill').style.width = (Math.min(plafondPct,1)*100)+'%';
+    document.getElementById('plafondFill').className = 'bar-fill' + (plafondPct >= 0.9 ? '' : ' pos');
+    var plafondResteHT = Math.max(settings.plafond-commissionNette,0);
+    document.getElementById('plafondUsedTTC').textContent = euro.format(commissionNette*(1+settings.tva)) + ' réalisé TTC';
+    document.getElementById('plafondUsedHT').textContent = euro.format(commissionNette) + ' HT';
+    document.getElementById('plafondLeftTTC').textContent = euro.format(plafondResteHT*(1+settings.tva)) + ' restant TTC';
+    document.getElementById('plafondLeftHT').textContent = euro.format(plafondResteHT) + ' HT';
+  }
+
+  function renderGauges(computed){ /* handled inside renderKPIs for shared totals */ }
+
+  function renderChart(all, autoRates){
+    var svg = document.getElementById('chartSvg');
+    var tooltip = document.getElementById('chartTooltip');
+    var settings = state.settings;
+    var W = 640, H = 260, padL = 40, padR = 10, padT = 14, padB = 26;
+
+    var compareYear = state.compareYear;
+    var hasCompare = compareYear !== 'none' && compareYear !== null;
+    var compareAll = hasCompare ? state.dossiers.filter(function(d){ return d.dateNotaire && Number(d.dateNotaire.slice(0,4))===compareYear; }) : [];
+    var hasCompareData = compareAll.length > 0;
+    // barème propre à l'année de comparaison (les paliers 53/55/60 % se calculent
+    // sur le cumul TTC de CETTE année-là, pas sur celui de l'année affichée)
+    var compareAutoRates = hasCompareData ? monthlyAutoRates(compareAll, settings) : null;
+
+    var months = [];
+    for (var m=0;m<12;m++){
+      var key = state.year + '-' + String(m+1).padStart(2,'0');
+      var prevKey = compareYear + '-' + String(m+1).padStart(2,'0');
+      var monthDossiers = includedDossiers(all).filter(function(d){ return monthKey(d.dateNotaire)===key; });
+      var prevMonthDossiers = includedDossiers(compareAll).filter(function(d){ return monthKey(d.dateNotaire)===prevKey; });
+      var ttc = sum(monthDossiers, function(d){ return Number(d.honoraires)||0; });
+      var commission = sum(monthDossiers, function(d){ return computeDossier(d, autoRates, settings).commissionNette; });
+      var net = sum(monthDossiers, function(d){ return computeDossier(d, autoRates, settings).netAPercevoir; });
+      var prevTtc = sum(prevMonthDossiers, function(d){ return Number(d.honoraires)||0; });
+      var prevCommission = hasCompareData ? sum(prevMonthDossiers, function(d){ return computeDossier(d, compareAutoRates, settings).commissionNette; }) : 0;
+      var prevNet = hasCompareData ? sum(prevMonthDossiers, function(d){ return computeDossier(d, compareAutoRates, settings).netAPercevoir; }) : 0;
+      months.push({ key:key, label: MOIS_FR[m], ttc: ttc, commission: commission, net: net, prevTtc: prevTtc, prevCommission: prevCommission, prevNet: prevNet });
+    }
+
+    // rythme objectif : c'est un montant NET mensuel (objectif net annuel / 12).
+    // Les barres du graphique sont en TTC facturé, donc il faut convertir ce
+    // montant net en TTC équivalent — avec le même coefficient net/TTC que le
+    // simulateur "ventes à faire" juste au-dessus (TVA, taux du palier bas,
+    // participation et URSSAF), pas seulement l'URSSAF comme avant (bug signalé
+    // par Séb le 13/10/2026 : la ligne apparaissait beaucoup trop bas, un
+    // dossier largement sous l'objectif net semblait le dépasser sur le graphique).
+    var rythmeNet = settings.objectifAnnuel/12;
+    var rythmeCoeff = (1/(1+settings.tva)) * settings.seuils[0].taux * (1-settings.participation) * (1-settings.urssaf);
+    var rythme = rythmeNet / rythmeCoeff;
+    // paliers : chaque frontière (17k, 25k) affiche le taux du PALIER SUIVANT (celui qu'on atteint en la dépassant)
+    var seuils = [];
+    for (var si=0; si<settings.seuils.length-1; si++){
+      seuils.push({ boundary: settings.seuils[si].haut, nextTaux: settings.seuils[si+1].taux });
+    }
+    var maxVal = Math.max.apply(null, months.map(function(x){ return Math.max(x.ttc, hasCompareData?x.prevTtc:0); }).concat([1000]));
+    var niceMax = Math.ceil(maxVal/2000)*2000 || 2000;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var groupW = plotW / 12;
+    // 2 barres (TTC année affichée + TTC année comparée) dès qu'une comparaison
+    // avec données est active, sinon 1 seule (plus de barre « commission nette
+    // HT » distincte — le détail complet reste disponible au survol de la
+    // barre TTC de l'année affichée).
+    var barCount = hasCompareData ? 2 : 1;
+    var barW = Math.min(12, groupW*0.78/barCount);
+    var barGap = 2;
+    var groupTotalW = barCount*barW + (barCount-1)*barGap;
+
+    function y(v){ return padT + plotH - (v/niceMax)*plotH; }
+
+    // légende (le comparatif est piloté par le sélecteur « Comparer à » ;
+    // s'il n'y a aucune donnée pour l'année choisie, on le précise plutôt que
+    // de tracer une ligne plate à 0 qui prêterait à confusion)
+    var legendHTML =
+      '<span><i style="background:var(--chart-2)"></i>Honoraires TTC</span>';
+    if (hasCompare){
+      legendHTML += hasCompareData
+        ? '<span><i style="background:var(--chart-compare)"></i>TTC '+compareYear+'</span>'
+        : '<span style="color:var(--ink-3)">TTC '+compareYear+' (aucune donnée)</span>';
+    }
+    if (rythme <= niceMax){
+      legendHTML += '<span><i style="background:none;border-top:2px dotted var(--neg);height:0;width:11px;"></i>Rythme objectif ('+euro.format(Math.round(rythmeNet))+' net/mois)</span>';
+    }
+    document.getElementById('chartLegend').innerHTML = legendHTML;
+
+    var gridLines = '';
+    var steps = 4;
+    for (var s=0;s<=steps;s++){
+      var v = niceMax*s/steps;
+      var yy = y(v);
+      gridLines += '<line class="axis-line" x1="'+padL+'" x2="'+(W-padR)+'" y1="'+yy+'" y2="'+yy+'"></line>';
+      gridLines += '<text x="'+(padL-6)+'" y="'+(yy+3)+'" text-anchor="end">'+Math.round(v/1000)+'k</text>';
+    }
+
+    // lignes de palier (barème du taux automatique)
+    var refLines = '';
+    seuils.forEach(function(s){
+      if (s.boundary > niceMax) return;
+      var yy = y(s.boundary);
+      refLines += '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"></line>';
+      refLines += '<text x="'+(W-padR)+'" y="'+(yy-3)+'" text-anchor="end" fill="var(--ink-3)" font-size="9.5">'+Math.round(s.boundary/1000)+'k → passage '+Math.round(s.nextTaux*100)+'%</text>';
+    });
+    // ligne de rythme objectif (sur l'échelle commission, même axe) — le libellé
+    // vit dans la légende au-dessus du graphique (voir plus haut), pas ici, pour
+    // ne jamais chevaucher les barres ni les chiffres de l'axe
+    if (rythme <= niceMax){
+      var ry = y(rythme);
+      refLines += '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+ry+'" y2="'+ry+'" stroke="var(--neg)" stroke-width="1.4" stroke-dasharray="1 3" stroke-linecap="round" opacity="0.85"></line>';
+    }
+
+    // Une barre TTC par mois pour l'année affichée (survol = détail complet :
+    // TTC, commission nette HT, net réel), + une 2e barre discrète pour
+    // l'année comparée si une comparaison avec données est active.
+    var bars = '';
+    months.forEach(function(mo, i){
+      var cx = padL + groupW*i + groupW/2;
+      var startX = cx - groupTotalW/2;
+      var y1v = y(mo.ttc);
+      bars += '<rect class="bar" data-i="'+i+'" data-s="ttc" x="'+startX+'" y="'+y1v+'" width="'+barW+'" height="'+(padT+plotH-y1v)+'" rx="2" fill="var(--chart-2)"></rect>';
+      if (hasCompareData){
+        var nextX = startX + barW + barGap;
+        var ycv = y(mo.prevTtc);
+        bars += '<rect class="bar" data-i="'+i+'" data-s="cmp" x="'+nextX+'" y="'+ycv+'" width="'+barW+'" height="'+(padT+plotH-ycv)+'" rx="2" fill="var(--chart-compare)"></rect>';
+      }
+      bars += '<text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle">'+mo.label+'</text>';
+    });
+
+    svg.innerHTML = gridLines + refLines + bars;
+
+    svg.querySelectorAll('.bar').forEach(function(rect){
+      rect.addEventListener('mouseenter', function(e){ showTip(e, rect); });
+      rect.addEventListener('mousemove', function(e){ showTip(e, rect); });
+      rect.addEventListener('mouseleave', function(){ tooltip.classList.remove('show'); });
+    });
+    function showTip(e, rect){
+      var i = Number(rect.getAttribute('data-i'));
+      var s = rect.getAttribute('data-s');
+      var mo = months[i];
+      var wrapBox = svg.parentElement.getBoundingClientRect();
+      var px = e.clientX - wrapBox.left;
+      var py = e.clientY - wrapBox.top;
+      tooltip.style.left = px+'px';
+      tooltip.style.top = py+'px';
+      var html;
+      if (s === 'cmp'){
+        html = '<b>'+MOIS_FR_LONG[i]+' '+compareYear+'</b><br>TTC : <b>'+euro.format(mo.prevTtc)+'</b><br>Commission nette HT : <b>'+euro.format(mo.prevCommission)+'</b><br>Net réel (après URSSAF) : <b>'+euro.format(mo.prevNet)+'</b>';
+      } else {
+        html = '<b>'+MOIS_FR_LONG[i]+' '+state.year+'</b><br>TTC : <b>'+euro.format(mo.ttc)+'</b><br>Commission nette HT : <b>'+euro.format(mo.commission)+'</b><br>Net réel (après URSSAF) : <b>'+euro.format(mo.net)+'</b>';
+      }
+      tooltip.innerHTML = html;
+      tooltip.classList.add('show');
+    }
+  }
+
+  function statusPillHTML(statut){
+    var cls = statut==='Payé' ? 'paye' : (statut==='En attente' ? 'attente' : 'annule');
+    return '<span class="pill '+cls+'">'+statut+'</span>';
+  }
+
+  // date d'ajout réelle d'un dossier : chaque id généré par uid() commence par
+  // 'd' suivi de Date.now() encodé en base36 (8 caractères) — même les dossiers
+  // créés avant l'ajout du champ createdAt portent donc leur vraie date de
+  // création dans leur id, qu'on peut décoder sans rien avoir à migrer.
+  function creationTimeFromId(id){
+    if (!id || id.charAt(0) !== 'd' || id.length < 9) return null;
+    var ts = parseInt(id.slice(1,9), 36);
+    if (!ts || isNaN(ts)) return null;
+    return new Date(ts).toISOString();
+  }
+  function dossierCreatedAt(d){
+    return d.createdAt || creationTimeFromId(d.id) || d.dateNotaire || '';
+  }
+
+  // Pour le tri "Activité" : un dossier Payé est trié sur sa date de paiement
+  // (celle saisie dans la popover "✓ Payé", = dateEncaissement) plutôt que sur
+  // sa date d'ajout au registre — sinon marquer un vieux dossier comme payé
+  // aujourd'hui ne le ferait jamais remonter en haut de l'onglet "Payés".
+  // Un dossier En attente / Abandon continue d'utiliser sa date d'ajout.
+  function dossierActivityAt(d){
+    if (d.statut === 'Payé' && d.dateEncaissement) return d.dateEncaissement;
+    return dossierCreatedAt(d);
+  }
+
+  function sortComparator(sortKey){
+    var parts = sortKey.split('_');
+    var field = parts[0], dir = parts[1] === 'asc' ? 1 : -1;
+    return function(a,b){
+      var va, vb;
+      if (field === 'createdAt'){ va = dossierActivityAt(a); vb = dossierActivityAt(b); }
+      else if (field === 'nom'){ va = (a.nom||'').toLowerCase(); vb = (b.nom||'').toLowerCase(); }
+      else if (field === 'honoraires'){ va = Number(a.honoraires)||0; vb = Number(b.honoraires)||0; }
+      else { va = a[field]||''; vb = b[field]||''; } // dateNotaire
+      if (va < vb) return -1*dir;
+      if (va > vb) return 1*dir;
+      return 0;
+    };
+  }
+
+  function renderTable(all, autoRates){
+    var tab = state.tab;
+    var list = all.filter(function(d){
+      if (tab==='attente') return d.statut==='En attente';
+      if (tab==='paye') return d.statut==='Payé';
+      return true;
+    });
+    if (state.search.trim()){
+      var q = state.search.trim().toLowerCase();
+      list = list.filter(function(d){ return d.nom.toLowerCase().indexOf(q) > -1; });
+    }
+    list.sort(sortComparator(state.sortKey));
+
+    var body = document.getElementById('tableBody');
+    if (!list.length){
+      body.innerHTML = '<tr class="empty-row"><td colspan="7">Aucun dossier dans cette vue.</td></tr>';
+      return;
+    }
+
+    function rowHtml(d){
+      var c = computeDossier(d, autoRates, state.settings);
+      var moisLabel = d.dateNotaire ? MOIS_FR_LONG[Number(d.dateNotaire.slice(5,7))-1] + ' ' + d.dateNotaire.slice(0,4) : '—';
+      var typeTag = d.type !== 'NORMAL' ? '<span class="type-tag">'+(d.type==='APPORTEUR' ? (d.partenaire||'Apporteur') : 'Prime')+'</span>' : '';
+      var contactTag = (d.type==='APPORTEUR' && d.contact) ? '<span class="contact-tag">'+escapeHTML(d.contact)+'</span>' : '';
+      // Surlignage des dossiers facturés via « Préparer facture » et toujours
+      // en attente de paiement — rappel visuel pour cliquer « ✓ Payé » dès
+      // que l'argent est reçu (demandé par Séb le 09/10/2026).
+      var toCollect = d.statut === 'En attente' && !!d.aFacturer;
+      var collectTag = !toCollect ? '' : (state.collectConfirmId === d.id
+        ? '<span class="collect-confirm" onclick="event.stopPropagation()">Retirer « À encaisser »&nbsp;? <button type="button" class="btn btn-sm btn-primary" data-uncollect-yes="'+d.id+'">Oui</button><button type="button" class="btn btn-sm" data-uncollect-no="'+d.id+'">Non</button></span>'
+        : '<button type="button" class="to-collect-tag" data-uncollect="'+d.id+'" title="Facture envoyée, en attente d’encaissement — cliquer pour retirer ce surlignage">🧾 À encaisser</button>');
+      var action = d.statut==='En attente'
+        ? '<button class="btn btn-sm mark-paid" data-id="'+d.id+'" title="Marquer comme payé">✓ Payé</button>'
+        : '';
+      return '<tr data-id="'+d.id+'"'+(toCollect ? ' class="row-to-collect"' : '')+'>'+
+        '<td>'+escapeHTML(d.nom)+typeTag+contactTag+collectTag+(d.type==='APPORTEUR' ? avancementStepperHTML(d) : '')+'</td>'+
+        '<td>'+statusPillHTML(d.statut)+'</td>'+
+        '<td>'+moisLabel+'</td>'+
+        '<td class="num">'+euroSmart(Number(d.honoraires)||0)+'</td>'+
+        '<td class="num">'+Math.round(c.taux*100)+' %</td>'+
+        '<td class="num">'+euro2.format(c.netAPercevoir)+'</td>'+
+        '<td class="num" onclick="event.stopPropagation()">'+action+'</td>'+
+        '</tr>';
+    }
+
+    // Dossiers apporteurs (ex. VousFinancer) affichés à part, en bas du
+    // tableau, pour les distinguer visuellement des dossiers de transaction.
+    var transactions = list.filter(function(d){ return d.type !== 'APPORTEUR'; });
+    var apporteurs = list.filter(function(d){ return d.type === 'APPORTEUR'; });
+
+    var html = transactions.map(rowHtml).join('');
+    if (apporteurs.length){
+      html += '<tr class="group-sep"><td colspan="7">Apporteurs d\'affaire</td></tr>';
+      html += apporteurs.map(rowHtml).join('');
+    }
+    body.innerHTML = html;
+
+    body.querySelectorAll('tr[data-id]').forEach(function(tr){
+      tr.addEventListener('click', function(){
+        var d = state.dossiers.find(function(x){ return x.id===tr.getAttribute('data-id'); });
+        if (d) openDrawer(d);
+      });
+    });
+    // Retirer le surlignage « À encaisser » (ex. dossier marqué par erreur) — 20/11/2026
+    body.querySelectorAll('[data-uncollect]').forEach(function(btn){
+      btn.addEventListener('click', function(e){ e.stopPropagation(); state.collectConfirmId = btn.getAttribute('data-uncollect'); render(); });
+    });
+    body.querySelectorAll('[data-uncollect-no]').forEach(function(btn){
+      btn.addEventListener('click', function(e){ e.stopPropagation(); state.collectConfirmId = null; render(); });
+    });
+    body.querySelectorAll('[data-uncollect-yes]').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var d = state.dossiers.find(function(x){ return x.id === btn.getAttribute('data-uncollect-yes'); });
+        state.collectConfirmId = null;
+        if (d){ d.aFacturer = false; render(); toast('Surlignage retiré : '+d.nom+'.'); persistDossier(d); }
+      });
+    });
+    body.querySelectorAll('.mark-paid').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        openPaidPopover(btn.getAttribute('data-id'), btn);
+      });
+    });
+    body.querySelectorAll('.avct-step').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.stopPropagation(); // ne pas ouvrir le formulaire du dossier
+        setAvancement(btn.getAttribute('data-id'), btn.getAttribute('data-step'));
+      });
+    });
+  }
+
+  /* ---------------- avancement des dossiers apporteurs ---------------- */
+  // Étapes du financement côté partenaire (ex. VousFinancer), dans l'ordre.
+  // Un dossier sans valeur (créé avant cette fonctionnalité) est considéré « déposé ».
+  var AVANCEMENTS = [
+    { key:'depose', label:'Dossier déposé', short:'Déposé' },
+    { key:'accord', label:'Accord de prêt', short:'Accord de prêt' },
+    { key:'offre',  label:'Offre de prêt',  short:'Offre de prêt' }
+  ];
+  function avancementIndex(d){
+    for (var i=0; i<AVANCEMENTS.length; i++){ if (AVANCEMENTS[i].key === d.avancement) return i; }
+    return 0;
+  }
+  function avancementStepperHTML(d){
+    var cur = avancementIndex(d);
+    return '<div class="avct" role="group" aria-label="Avancement du dossier">' + AVANCEMENTS.map(function(s, i){
+      var cls = i < cur ? 'done' : (i === cur ? 'current s-'+s.key : 'todo');
+      var title = i === cur ? 'Étape actuelle : '+s.label : 'Passer à « '+s.label+' »';
+      var sep = i > 0 ? '<span class="avct-sep'+(i <= cur ? ' done' : '')+'"></span>' : '';
+      return sep + '<button type="button" class="avct-step '+cls+'" data-id="'+d.id+'" data-step="'+s.key+'" title="'+title+'"'+(i===cur ? ' aria-current="step"' : '')+'>'+s.short+'</button>';
+    }).join('') + '</div>';
+  }
+  function setAvancement(dossierId, step){
+    var d = state.dossiers.find(function(x){ return x.id===dossierId; });
+    if (!d || (d.avancement || 'depose') === step) return;
+    d.avancement = step;
+    var s = AVANCEMENTS.filter(function(a){ return a.key===step; })[0];
+    render();
+    toast(d.nom + ' → ' + (s ? s.label : step) + '.'); // toast() utilise textContent : pas d'échappement HTML ici
+    persistDossier(d);
+  }
+
+  /* ---------------- marquer payé (popover date) ---------------- */
+  function openPaidPopover(dossierId, anchorEl){
+    closePaidPopover();
+    var d = state.dossiers.find(function(x){ return x.id===dossierId; });
+    if (!d) return;
+    var today = new Date().toISOString().slice(0,10);
+    var pop = document.createElement('div');
+    pop.className = 'paid-popover';
+    pop.innerHTML =
+      '<div class="paid-popover-title">Payé le</div>' +
+      '<input type="date" id="paidDateInput" value="'+today+'">' +
+      '<div class="paid-popover-actions">' +
+        '<button class="btn btn-sm" id="paidCancel">Annuler</button>' +
+        '<button class="btn btn-sm btn-primary" id="paidConfirm">Confirmer</button>' +
+      '</div>';
+    document.body.appendChild(pop);
+    var r = anchorEl.getBoundingClientRect();
+    var popW = 220;
+    var left = Math.min(r.left, window.innerWidth - popW - 12);
+    pop.style.left = Math.max(12,left) + 'px';
+    pop.style.top = (r.bottom + window.scrollY + 6) + 'px';
+
+    document.getElementById('paidConfirm').addEventListener('click', function(){
+      var dateVal = document.getElementById('paidDateInput').value || today;
+      d.statut = 'Payé';
+      d.dateEncaissement = dateVal;
+      d.aFacturer = false; // le surlignage « à encaisser » n'a plus lieu d'être une fois payé
+      // l'UI se met à jour d'abord, la synchro réseau ensuite : si la synchro
+      // échoue ou lève une erreur, le popover se ferme et le tableau se
+      // rafraîchit quand même (persistDossier a son propre filet de sécurité)
+      closePaidPopover();
+      render();
+      toast('Dossier marqué payé le ' + dateVal.split('-').reverse().join('/') + '.');
+      persistDossier(d);
+    });
+    document.getElementById('paidCancel').addEventListener('click', closePaidPopover);
+    setTimeout(function(){ document.addEventListener('mousedown', onOutsideClick); }, 0);
+  }
+  function onOutsideClick(e){
+    var pop = document.querySelector('.paid-popover');
+    if (pop && !pop.contains(e.target)) closePaidPopover();
+  }
+  function closePaidPopover(){
+    var pop = document.querySelector('.paid-popover');
+    if (pop) pop.remove();
+    document.removeEventListener('mousedown', onOutsideClick);
+  }
+
+  function escapeHTML(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  function populateYearSelect(){
+    var years = {};
+    state.dossiers.forEach(function(d){ if (d.dateNotaire) years[d.dateNotaire.slice(0,4)] = true; });
+    years[String(state.year)] = true;
+    years[String(new Date().getFullYear())] = true;
+    var list = Object.keys(years).sort();
+    var sel = document.getElementById('yearSelect');
+    var current = sel.value;
+    sel.innerHTML = list.map(function(y){ return '<option value="'+y+'">'+y+'</option>'; }).join('');
+    sel.value = String(state.year);
+  }
+
+  // Liste des années disponibles pour la comparaison sur le graphique (toutes
+  // celles où existent des dossiers, moins l'année affichée, + l'année
+  // précédente même sans données pour pouvoir l'anticiper). Initialise
+  // state.compareYear une seule fois : en priorité avec le dernier choix de
+  // Séb mémorisé dans ce navigateur (localStorage, persiste même après avoir
+  // fermé l'appli), sinon par défaut l'année précédente si elle a des
+  // données, sinon « Aucune comparaison ».
+  function populateCompareYearSelect(){
+    var years = {};
+    state.dossiers.forEach(function(d){ if (d.dateNotaire) years[Number(d.dateNotaire.slice(0,4))] = true; });
+    years[state.year - 1] = true;
+    delete years[state.year];
+    var list = Object.keys(years).map(Number).sort(function(a,b){ return b-a; });
+
+    if (state.compareYear === null){
+      var saved = null;
+      try{ saved = localStorage.getItem('remuneration_compareYear'); }catch(e){}
+      if (saved === 'none'){
+        state.compareYear = 'none';
+      } else if (saved && !isNaN(Number(saved))){
+        state.compareYear = Number(saved);
+      } else {
+        var hasPrev = state.dossiers.some(function(d){ return d.dateNotaire && Number(d.dateNotaire.slice(0,4)) === state.year-1; });
+        state.compareYear = hasPrev ? (state.year-1) : 'none';
+      }
+    }
+
+    var sel = document.getElementById('compareYearSelect');
+    sel.innerHTML = list.map(function(y){ return '<option value="'+y+'">'+y+'</option>'; }).join('') +
+      '<option value="none">Aucune comparaison</option>';
+    sel.value = String(state.compareYear);
+    if (sel.value !== String(state.compareYear)){ state.compareYear = 'none'; sel.value = 'none'; }
+  }
+
+  /* ---------------- drawer / form ---------------- */
+  function openDrawer(d){
+    state.editingId = d ? d.id : null;
+    document.getElementById('drawerTitle').textContent = d ? 'Modifier le dossier' : 'Nouveau dossier';
+    document.getElementById('btnDelete').style.display = d ? 'inline-flex' : 'none';
+    document.getElementById('fNom').value = d ? d.nom : '';
+    document.getElementById('fStatut').value = d ? d.statut : 'En attente';
+    document.getElementById('fHonoraires').value = d ? d.honoraires : '';
+    document.getElementById('fDateNotaire').value = d ? d.dateNotaire : '';
+    var diff = !!(d && d.dateEncaissement && d.dateEncaissement !== d.dateNotaire);
+    document.getElementById('fEncaissementDiff').checked = diff;
+    document.getElementById('fDateEncaissement').value = diff ? d.dateEncaissement : (d ? d.dateNotaire : '');
+    document.getElementById('fDateEncaissement').disabled = !diff;
+    document.getElementById('fPartenaire').value = d ? (d.partenaire||'') : '';
+    populateContactSelect(d ? (d.contact||'') : '');
+    document.getElementById('fAvancement').value = (d && d.avancement) || 'depose'; // nouveau dossier → « Dossier déposé » par défaut
+    var type = d ? d.type : 'NORMAL';
+    document.querySelectorAll('#typeGroup input').forEach(function(r){ r.checked = (r.value===type); });
+    updateTypeVisibility(type);
+
+    var taux = d ? d.taux : 'AUTO';
+    var standard = ['AUTO','0.53','0.55','0.6','1'];
+    var tauxSelect = document.getElementById('fTaux');
+    if (taux === 'AUTO' || standard.indexOf(String(taux))>-1){
+      tauxSelect.value = String(taux);
+      document.getElementById('tauxCustomField').style.display = 'none';
+    } else {
+      tauxSelect.value = 'custom';
+      document.getElementById('fTauxCustom').value = Math.round(Number(taux)*100);
+      document.getElementById('tauxCustomField').style.display = 'block';
+    }
+
+    updatePreview();
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('scrim').classList.add('open');
+    document.getElementById('fNom').focus();
+  }
+
+  function closeDrawer(){
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('scrim').classList.remove('open');
+    state.editingId = null;
+  }
+
+  function updateTypeVisibility(type){
+    document.getElementById('partenaireField').style.display = (type==='APPORTEUR') ? 'block' : 'none';
+    document.getElementById('contactField').style.display = (type==='APPORTEUR') ? 'block' : 'none';
+    document.getElementById('avancementField').style.display = (type==='APPORTEUR') ? 'block' : 'none';
+    var partenaireInput = document.getElementById('fPartenaire');
+    if (type==='APPORTEUR' && !partenaireInput.value.trim()){ partenaireInput.value = 'VousFinancer'; }
+    var tauxSelect = document.getElementById('fTaux');
+    if (type !== 'NORMAL' && tauxSelect.value === 'AUTO'){ tauxSelect.value = '1'; }
+    document.getElementById('tauxCustomField').style.display = (tauxSelect.value==='custom') ? 'block' : 'none';
+  }
+
+  function populateContactSelect(selected){
+    var sel = document.getElementById('fContact');
+    var contacts = (state.settings.contactsApporteur || []);
+    var html = '<option value="">—</option>';
+    contacts.forEach(function(c){
+      html += '<option value="'+escapeHTML(c)+'">'+escapeHTML(c)+'</option>';
+    });
+    html += '<option value="__new__">+ Ajouter un nouveau contact…</option>';
+    sel.innerHTML = html;
+    document.getElementById('contactAddRow').hidden = true;
+    document.getElementById('fContactNew').value = '';
+    if (selected && contacts.indexOf(selected) > -1){
+      sel.value = selected;
+    } else if (selected) {
+      // contact enregistré sur ce dossier mais supprimé de la liste depuis : on le ré-ajoute temporairement à l'affichage
+      var opt = document.createElement('option');
+      opt.value = selected; opt.textContent = selected + ' (supprimé)';
+      sel.insertBefore(opt, sel.lastElementChild);
+      sel.value = selected;
+    } else {
+      sel.value = '';
+    }
+  }
+
+  function renderContactChips(){
+    var list = document.getElementById('contactChipList');
+    var contacts = (state.settings.contactsApporteur || []);
+    list.innerHTML = contacts.map(function(c, i){
+      return '<span class="contact-chip">'+escapeHTML(c)+'<button type="button" data-idx="'+i+'" title="Supprimer ce contact">✕</button></span>';
+    }).join('');
+  }
+
+  function addContactApporteur(name){
+    if (!state.settings.contactsApporteur) state.settings.contactsApporteur = [];
+    var exists = state.settings.contactsApporteur.some(function(c){ return c.toLowerCase() === name.toLowerCase(); });
+    if (!exists){
+      state.settings.contactsApporteur.push(name);
+      persistSettings();
+    }
+  }
+
+  function removeContactApporteur(idx){
+    if (!state.settings.contactsApporteur) return;
+    state.settings.contactsApporteur.splice(idx, 1);
+    persistSettings();
+  }
+
+  function readFormDossier(){
+    var type = document.querySelector('#typeGroup input:checked').value;
+    var tauxRaw = document.getElementById('fTaux').value;
+    var taux = tauxRaw==='AUTO' ? 'AUTO' : (tauxRaw==='custom' ? (Number(document.getElementById('fTauxCustom').value)||0)/100 : Number(tauxRaw));
+    return {
+      nom: document.getElementById('fNom').value.trim(),
+      type: type,
+      partenaire: type==='APPORTEUR' ? document.getElementById('fPartenaire').value.trim() : '',
+      contact: (type==='APPORTEUR' && document.getElementById('fContact').value !== '__new__') ? document.getElementById('fContact').value : '',
+      avancement: type==='APPORTEUR' ? document.getElementById('fAvancement').value : '',
+      statut: document.getElementById('fStatut').value,
+      honoraires: Number(document.getElementById('fHonoraires').value)||0,
+      dateNotaire: document.getElementById('fDateNotaire').value,
+      dateEncaissement: document.getElementById('fEncaissementDiff').checked
+        ? document.getElementById('fDateEncaissement').value
+        : document.getElementById('fDateNotaire').value,
+      taux: taux
+    };
+  }
+
+  function updatePreview(){
+    var d = readFormDossier();
+    if (!d.honoraires || !d.dateNotaire){
+      document.getElementById('preview').innerHTML = '<h3>Aperçu du calcul</h3><div class="preview-row"><span class="l">Renseigne les honoraires et la date notaire</span></div>';
+      return;
+    }
+    var all = yearDossiers().filter(function(x){ return x.id !== state.editingId; });
+    all.push(Object.assign({ id:'__preview__' }, d));
+    var autoRates = monthlyAutoRates(all, state.settings);
+    var c = computeDossier(d, autoRates, state.settings);
+    document.getElementById('preview').innerHTML =
+      '<h3>Aperçu du calcul</h3>' +
+      row('CA HT', c.caHT) + row('Taux appliqué', (Math.round(c.taux*10000)/100)+' %', true) +
+      row('Commission brute HT', c.commissionBrute) +
+      (d.type==='NORMAL' ? row('Participation ('+(state.settings.participation*100).toFixed(0)+' %)', -c.participationEUR) : '') +
+      row('Commission nette HT', c.commissionNette) +
+      row('TVA ('+(state.settings.tva*100).toFixed(0)+' %)', c.tvaCommission) +
+      row('Total à facturer TTC', c.totalFactureTTC) +
+      row('URSSAF ('+(state.settings.urssaf*100).toFixed(2)+' %)', -c.urssafMontant) +
+      '<div class="preview-row total"><span class="l">Net à percevoir</span><span class="v">'+euro2.format(c.netAPercevoir)+'</span></div>';
+
+    function row(label, val, raw){
+      var v = raw ? val : euro2.format(val);
+      return '<div class="preview-row"><span class="l">'+label+'</span><span class="v">'+v+'</span></div>';
+    }
+  }
+
+  /* ---------------- persistence ---------------- */
+  function saveDossier(){
+    var d = readFormDossier();
+    if (!d.nom){ toast('Indique un nom de dossier.'); return; }
+    if (!d.dateNotaire){ toast('Indique une date notaire.'); return; }
+    if (state.editingId){
+      var idx = state.dossiers.findIndex(function(x){ return x.id===state.editingId; });
+      d.id = state.editingId;
+      d.createdAt = state.dossiers[idx].createdAt || dossierCreatedAt(state.dossiers[idx]); // conserve la date d'ajout d'origine
+      // conserve les champs qui ne sont pas dans le formulaire (ex. aFacturer, le surlignage « à encaisser »)
+      d = Object.assign({}, state.dossiers[idx], d);
+      state.dossiers[idx] = d;
+    } else {
+      d.id = uid();
+      d.createdAt = new Date().toISOString();
+      state.dossiers.push(d);
+    }
+    closeDrawer();
+    render();
+    toast('Dossier enregistré.');
+    persistDossier(d);
+  }
+
+  function deleteDossier(){
+    if (!state.editingId) return;
+    var id = state.editingId;
+    state.dossiers = state.dossiers.filter(function(x){ return x.id!==id; });
+    closeDrawer();
+    render();
+    persistDelete(id);
+    toast('Dossier supprimé.');
+  }
+
+  // wrappé en try/catch : un appel db qui échoue ou lève une erreur ne doit
+  // jamais bloquer le reste de l'action en cours (fermeture de popover, rendu…) —
+  // dans le pire des cas, on retombe sur la sauvegarde locale.
+  function persistDossier(d){
+    try{
+      if (state.db){
+        state.db.collection('dossiers').doc(d.id).set(d).catch(function(){ toast('Sync impossible, sauvegardé localement.'); saveLocal(); });
+      } else {
+        saveLocal();
+      }
+    }catch(e){ toast('Sync impossible, sauvegardé localement.'); saveLocal(); }
+  }
+  function persistDelete(id){
+    try{
+      if (state.db){
+        state.db.collection('dossiers').doc(id).delete().catch(function(){ saveLocal(); });
+      } else {
+        saveLocal();
+      }
+    }catch(e){ saveLocal(); }
+  }
+  function persistSettings(){
+    try{
+      if (state.db){
+        state.db.doc('config/settings').set(state.settings).catch(function(){ saveLocal(); });
+      } else {
+        saveLocal();
+      }
+    }catch(e){ saveLocal(); }
+    render();
+  }
+  // dépenses pro (aide « Impôts » — TVA déductible) : même schéma de persistance
+  // que les dossiers (collection Firestore dédiée « depenses »), avec repli local.
+  function persistDepense(d){
+    try{
+      if (state.db){
+        state.db.collection('depenses').doc(d.id).set(d).catch(function(){ toast('Sync impossible, sauvegardé localement.'); saveLocal(); });
+      } else {
+        saveLocal();
+      }
+    }catch(e){ toast('Sync impossible, sauvegardé localement.'); saveLocal(); }
+  }
+  function persistDepenseDelete(id){
+    try{
+      if (state.db){
+        state.db.collection('depenses').doc(id).delete().catch(function(){ saveLocal(); });
+      } else {
+        saveLocal();
+      }
+    }catch(e){ saveLocal(); }
+  }
+  function persistDeclaration(dec){
+    try{
+      if (state.db){ state.db.collection('declarations').doc(dec.id).set(dec).catch(function(){ saveLocal(); }); }
+      else { saveLocal(); }
+    }catch(e){ saveLocal(); }
+  }
+  function persistDeclarationDelete(id){
+    try{
+      if (state.db){ state.db.collection('declarations').doc(id).delete().catch(function(){ saveLocal(); }); }
+      else { saveLocal(); }
+    }catch(e){ saveLocal(); }
+  }
+  function saveLocal(){
+    try{
+      localStorage.setItem('remuneration_dossiers', JSON.stringify(state.dossiers));
+      localStorage.setItem('remuneration_settings', JSON.stringify(state.settings));
+      localStorage.setItem('remuneration_depenses', JSON.stringify(state.depenses));
+      localStorage.setItem('remuneration_declarations', JSON.stringify(state.declarations));
+    }catch(e){}
+  }
+  function loadLocal(){
+    try{
+      var dd = localStorage.getItem('remuneration_dossiers');
+      var ss = localStorage.getItem('remuneration_settings');
+      var pp = localStorage.getItem('remuneration_depenses');
+      if (dd) state.dossiers = JSON.parse(dd);
+      if (ss) state.settings = JSON.parse(ss);
+      if (pp) state.depenses = JSON.parse(pp);
+      var dc = localStorage.getItem('remuneration_declarations');
+      if (dc) state.declarations = JSON.parse(dc);
+    }catch(e){}
+  }
+
+  function setSyncStatus(mode){
+    var pill = document.getElementById('syncPill');
+    var label = document.getElementById('syncLabel');
+    pill.className = 'sync-pill ' + mode;
+    label.textContent = mode==='live' ? 'Synchronisé' : (mode==='local' ? 'Hors ligne (cet appareil)' : 'Connexion…');
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastTimer = null;
+  function toast(msg){
+    var stack = document.getElementById('toastStack');
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    stack.appendChild(el);
+    requestAnimationFrame(function(){ el.classList.add('show'); });
+    setTimeout(function(){
+      el.classList.remove('show');
+      setTimeout(function(){ el.remove(); }, 200);
+    }, 2600);
+  }
+
+  /* ---------------- settings panel ---------------- */
+  function fillSettingsForm(){
+    document.getElementById('cfgTva').value = (state.settings.tva*100).toFixed(2).replace(/\.00$/,'');
+    document.getElementById('cfgParticipation').value = (state.settings.participation*100).toFixed(2).replace(/\.00$/,'');
+    document.getElementById('cfgUrssaf').value = (state.settings.urssaf*100).toFixed(2).replace(/\.00$/,'');
+    document.getElementById('cfgObjectif').value = state.settings.objectifAnnuel;
+    document.getElementById('cfgObjectifMensuel').value = Math.round(state.settings.objectifAnnuel/12);
+    document.getElementById('cfgPlafond').value = state.settings.plafond;
+    var tierRows = document.getElementById('tierRows');
+    tierRows.innerHTML = state.settings.seuils.map(function(t,i){
+      return '<div class="tier-row">'+
+        '<input type="number" data-tier="'+i+'" data-f="bas" value="'+t.bas+'">'+
+        '<input type="number" data-tier="'+i+'" data-f="haut" value="'+t.haut+'">'+
+        '<input type="number" data-tier="'+i+'" data-f="taux" value="'+(Math.round(t.taux*10000)/100)+'">'+
+        '</div>';
+    }).join('');
+    if (!state.settings.contactsApporteur) state.settings.contactsApporteur = DEFAULT_SETTINGS.contactsApporteur.slice();
+    renderContactChips();
+  }
+
+  /* ---------------- objectif net annuel modifiable sur la carte ---------------- */
+  function openObjEdit(){
+    var a = Math.round(state.settings.objectifAnnuel)||0;
+    document.getElementById('objEditAnnuel').value = formatThousands(a);
+    document.getElementById('objEditMensuel').value = formatThousands(Math.round(a/12));
+    document.getElementById('objEdit').hidden = false;
+    var i = document.getElementById('objEditMensuel'); i.focus(); i.select();
+  }
+  function closeObjEdit(){ document.getElementById('objEdit').hidden = true; }
+  function saveObjEdit(){
+    var a = parseThousands(document.getElementById('objEditAnnuel').value);
+    if (!a || a <= 0){ toast('Indique un objectif valide.'); return; }
+    state.settings.objectifAnnuel = a;
+    // garder le panneau Paramètres synchronisé (sans toucher à ses autres champs)
+    document.getElementById('cfgObjectif').value = a;
+    document.getElementById('cfgObjectifMensuel').value = Math.round(a/12);
+    closeObjEdit();
+    persistSettings(); // enregistre (Firestore) et redessine la page
+    toast('Objectif : '+formatThousands(a)+' € / an (soit '+formatThousands(Math.round(a/12))+' € / mois) ✓');
+  }
+  function wireObjEdit(){
+    document.getElementById('objEditBtn').addEventListener('click', function(){
+      if (document.getElementById('objEdit').hidden) openObjEdit(); else closeObjEdit();
+    });
+    var an = document.getElementById('objEditAnnuel'), me = document.getElementById('objEditMensuel');
+    an.addEventListener('input', function(){ var v = parseThousands(an.value); me.value = v ? formatThousands(Math.round(v/12)) : ''; });
+    me.addEventListener('input', function(){ var v = parseThousands(me.value); an.value = v ? formatThousands(v*12) : ''; });
+    [an, me].forEach(function(i){ i.addEventListener('keydown', function(e){
+      if (e.key==='Enter'){ e.preventDefault(); saveObjEdit(); }
+      if (e.key==='Escape'){ e.stopPropagation(); closeObjEdit(); }
+    }); });
+    document.getElementById('objEditSave').addEventListener('click', saveObjEdit);
+    document.getElementById('objEditCancel').addEventListener('click', closeObjEdit);
+  }
+
+  function saveSettingsFromForm(){
+    state.settings.tva = Number(document.getElementById('cfgTva').value)/100;
+    state.settings.participation = Number(document.getElementById('cfgParticipation').value)/100;
+    state.settings.urssaf = Number(document.getElementById('cfgUrssaf').value)/100;
+    state.settings.objectifAnnuel = Number(document.getElementById('cfgObjectif').value);
+    state.settings.plafond = Number(document.getElementById('cfgPlafond').value);
+    var rows = document.querySelectorAll('#tierRows .tier-row');
+    var seuils = [];
+    rows.forEach(function(row){
+      var bas = Number(row.querySelector('[data-f="bas"]').value);
+      var haut = Number(row.querySelector('[data-f="haut"]').value);
+      var taux = Number(row.querySelector('[data-f="taux"]').value)/100;
+      seuils.push({ bas:bas, haut:haut, taux:taux });
+    });
+    if (seuils.length) state.settings.seuils = seuils;
+    persistSettings();
+    var savedEl = document.getElementById('settingsSaved');
+    savedEl.textContent = 'Enregistré ✓';
+    setTimeout(function(){ savedEl.textContent=''; }, 2000);
+  }
+
+  /* ---------------- aide à la facturation (« Préparer facture ») ---------------- */
+
+  // formate un nombre sans séparateur de milliers, avec virgule, en enlevant
+  // les zéros inutiles après la virgule (7500 -> "7500", 3312.5 -> "3312,5")
+  function rawFr(n){
+    var r = Math.round((Number(n)||0)*100)/100;
+    var s = r.toFixed(2).replace(/0+$/,'').replace(/\.$/,'');
+    return s.replace('.', ',');
+  }
+  // toujours deux chiffres après la virgule (utilisé pour la ligne Participation)
+  function fixed2Fr(n){
+    var r = Math.round((Number(n)||0)*100)/100;
+    return r.toFixed(2).replace('.', ',');
+  }
+
+  function invoiceEligibleDossiers(){
+    return yearDossiers().filter(function(d){ return d.statut === 'En attente'; });
+  }
+
+  // "AAAA-MM" du mois en cours (date réelle du jour), utilisé pour pré-cocher
+  // automatiquement à l'ouverture de l'aide "Préparer facture" les dossiers
+  // dont l'encaissement est attendu ce mois-ci.
+  function currentMonthKey(){
+    var now = new Date();
+    return now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2, '0');
+  }
+
+  function invoiceMoisNotaireLabel(d){
+    if (!d.dateNotaire) return '—';
+    return MOIS_FR_LONG[Number(d.dateNotaire.slice(5,7))-1] + ' ' + d.dateNotaire.slice(0,4);
+  }
+
+  // taux effectif pour un dossier dans l'aide à la facturation : la valeur
+  // tapée dans le champ (session en cours) sinon la valeur auto/enregistrée normale.
+  function invoiceResolvedTauxPct(d, autoRates){
+    return Math.round(computeDossier(d, autoRates, state.settings).taux * 10000) / 100;
+  }
+  function invoiceEffectiveTauxPct(d, autoRates){
+    var ov = invoiceHelper.tauxOverride[d.id];
+    return (ov !== undefined && !isNaN(ov)) ? Number(ov) : invoiceResolvedTauxPct(d, autoRates);
+  }
+  // reproduit la logique de computeDossier pour le prix unitaire HT (commission
+  // brute) et la participation, mais avec un taux éventuellement surchargé —
+  // la participation continue de ne s'appliquer qu'aux dossiers NORMAL.
+  function invoiceLineFor(d, autoRates){
+    var tauxPct = invoiceEffectiveTauxPct(d, autoRates);
+    var taux = tauxPct / 100;
+    var ttc = Number(d.honoraires) || 0;
+    var caHT = ttc / (1 + state.settings.tva);
+    var commissionBrute = caHT * taux;
+    var participationEUR = (d.type === 'NORMAL') ? commissionBrute * state.settings.participation : 0;
+    return { tauxPct: tauxPct, commissionBrute: commissionBrute, participationEUR: participationEUR };
+  }
+
+  // net à percevoir d'un dossier si on lui appliquait tel ou tel taux (%) —
+  // sert à comparer le taux actuellement appliqué avec les paliers du barème.
+  function invoiceNetAtTaux(d, tauxPct){
+    var taux = tauxPct / 100;
+    var ttc = Number(d.honoraires) || 0;
+    var caHT = ttc / (1 + state.settings.tva);
+    var commissionBrute = caHT * taux;
+    var participationEUR = (d.type === 'NORMAL') ? commissionBrute * state.settings.participation : 0;
+    var commissionNette = commissionBrute - participationEUR;
+    return commissionNette - commissionNette * state.settings.urssaf;
+  }
+
+  function invoiceFieldCard(title, fields){
+    return '<div class="invoice-item-card"><h4>'+escapeHTML(title)+'</h4>' +
+      fields.map(function(f){
+        return '<div class="invoice-field"><span class="invoice-field-label">'+escapeHTML(f.label)+'</span>'+
+          '<div class="invoice-field-value"><span>'+escapeHTML(f.value)+'</span>'+
+          '<button type="button" class="btn-copy" data-copy="'+escapeHTML(f.value)+'">Copier</button></div></div>';
+      }).join('') + '</div>';
+  }
+
+  function copyToClipboard(text, btn){
+    function ok(){
+      if (!btn) return;
+      var orig = btn.textContent;
+      btn.textContent = 'Copié !';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
+    }
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        ok();
+      }catch(e){}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(fallback);
+    } else { fallback(); }
+  }
+
+  function selectedInvoiceIds(){
+    return Object.keys(invoiceHelper.selected).filter(function(id){ return invoiceHelper.selected[id]; });
+  }
+
+  function renderInvoiceResults(){
+    var el = document.getElementById('invoiceResults');
+    var ids = selectedInvoiceIds();
+    if (!ids.length){
+      el.innerHTML = '<div class="invoice-empty">Coche au moins un dossier ci-dessus pour voir le détail à recopier dans Indy.</div>';
+      return;
+    }
+    var all = yearDossiers();
+    var autoRates = monthlyAutoRates(all, state.settings);
+    var byId = {};
+    state.dossiers.forEach(function(d){ byId[d.id] = d; });
+    var participationTotal = 0;
+    var cardsHtml = ids.map(function(id){
+      var d = byId[id];
+      if (!d) return '';
+      var line = invoiceLineFor(d, autoRates);
+      participationTotal += line.participationEUR;
+      var desc = 'Honoraires ' + rawFr(Number(d.honoraires)||0) + '€ (' + rawFr(line.tauxPct) + '%)';
+      return invoiceFieldCard(d.nom, [
+        { label: "Nom de l'item", value: d.nom },
+        { label: 'Description', value: desc },
+        { label: 'Prix unitaire HT', value: rawFr(line.commissionBrute) }
+      ]);
+    }).join('');
+    participationTotal = Math.round(participationTotal * 100) / 100;
+    var participationHtml = '';
+    if (participationTotal > 0){
+      participationHtml = invoiceFieldCard('Participation 3 % (sur l’ensemble de la sélection)', [
+        { label: 'Prix unitaire HT', value: '-' + fixed2Fr(participationTotal) }
+      ]);
+    }
+    el.innerHTML = cardsHtml + participationHtml;
+    el.querySelectorAll('.btn-copy').forEach(function(btn){
+      btn.addEventListener('click', function(){ copyToClipboard(btn.getAttribute('data-copy'), btn); });
+    });
+  }
+
+  function invoiceDiffCellHtml(diff, isCurrentTier){
+    if (isCurrentTier) return '<td class="num invoice-diff-current">taux actuel</td>';
+    var rounded = Math.round(diff * 100) / 100;
+    if (Math.abs(rounded) < 0.005) return '<td class="num invoice-diff-zero">—</td>';
+    var cls = rounded > 0 ? 'invoice-diff-pos' : 'invoice-diff-neg';
+    var sign = rounded > 0 ? '+' : '−';
+    return '<td class="num '+cls+'">'+sign+fixed2Fr(Math.abs(rounded))+'€</td>';
+  }
+
+  // compare, pour chaque dossier NORMAL sélectionné, le net à percevoir au taux
+  // actuellement appliqué avec celui qu'il aurait à chaque palier du barème —
+  // seuls les dossiers NORMAL sont concernés, les paliers ne s'appliquant pas
+  // aux dossiers PRIME/APPORTEUR (taux libre, souvent 100 %).
+  function renderInvoiceComparison(){
+    var el = document.getElementById('invoiceComparison');
+    var ids = selectedInvoiceIds();
+    var byId = {};
+    state.dossiers.forEach(function(d){ byId[d.id] = d; });
+    var normalIds = ids.filter(function(id){ return byId[id] && byId[id].type === 'NORMAL'; });
+    if (!normalIds.length){ el.innerHTML = ''; return; }
+
+    var all = yearDossiers();
+    var autoRates = monthlyAutoRates(all, state.settings);
+    var tiers = [];
+    state.settings.seuils.forEach(function(s){
+      var p = Math.round(s.taux * 10000) / 100;
+      if (tiers.indexOf(p) === -1) tiers.push(p);
+    });
+    tiers.sort(function(a,b){ return a-b; });
+
+    var totals = tiers.map(function(){ return 0; });
+    var rowsHtml = normalIds.map(function(id){
+      var d = byId[id];
+      var line = invoiceLineFor(d, autoRates);
+      var currentNet = invoiceNetAtTaux(d, line.tauxPct);
+      var cells = tiers.map(function(tp, i){
+        var diff = invoiceNetAtTaux(d, tp) - currentNet;
+        totals[i] += diff;
+        return invoiceDiffCellHtml(diff, Math.abs(tp - line.tauxPct) <= 0.001);
+      }).join('');
+      return '<tr><td>'+escapeHTML(d.nom)+'</td>'+cells+'</tr>';
+    }).join('');
+
+    var totalsHtml = normalIds.length > 1
+      ? '<tr class="total"><td>Total</td>' + tiers.map(function(tp, i){ return invoiceDiffCellHtml(totals[i], false); }).join('') + '</tr>'
+      : '';
+
+    el.innerHTML =
+      '<h4>Écart selon le taux appliqué</h4>' +
+      '<div class="invoice-comparison-hint">Ce que tu gagnerais ou perdrais en net à percevoir si ce dossier était au palier indiqué, comparé au taux actuellement appliqué.</div>' +
+      '<table><thead><tr><th>Dossier</th>' + tiers.map(function(tp){ return '<th>'+rawFr(tp)+' %</th>'; }).join('') + '</tr></thead>' +
+      '<tbody>' + rowsHtml + totalsHtml + '</tbody></table>';
+  }
+
+  function renderInvoiceOutputs(){
+    renderInvoiceResults();
+    renderInvoiceComparison();
+  }
+
+  function updateInvoiceBulkTauxVisibility(){
+    document.getElementById('invoiceBulkTaux').hidden = selectedInvoiceIds().length < 2;
+  }
+
+  function invoiceConfirmRowFor(id){
+    return document.querySelector('.invoice-taux-confirm[data-confirm-id="'+id+'"]');
+  }
+
+  function renderInvoiceSelectList(){
+    var list = document.getElementById('invoiceSelectList');
+    var eligible = invoiceEligibleDossiers();
+    if (!eligible.length){
+      list.innerHTML = '<div class="invoice-empty">Aucun dossier en attente pour '+state.year+'.</div>';
+      document.getElementById('invoiceBulkTaux').hidden = true;
+      return;
+    }
+    var all = yearDossiers();
+    var autoRates = monthlyAutoRates(all, state.settings);
+
+    // Les dossiers APPORTEUR (ex. VousFinancer) sont regroupés et distingués
+    // visuellement car ils ne peuvent pas figurer sur la même facture que les
+    // dossiers de transaction classiques (client différent) — demandé par Séb.
+    var transactions = eligible.filter(function(d){ return d.type !== 'APPORTEUR'; });
+    var apporteurs = eligible.filter(function(d){ return d.type === 'APPORTEUR'; });
+
+    function rowHtml(d){
+      var pct = invoiceEffectiveTauxPct(d, autoRates);
+      var checked = invoiceHelper.selected[d.id] ? 'checked' : '';
+      var isApporteur = d.type === 'APPORTEUR';
+      var partnerBadge = isApporteur ? '<span class="invoice-row-partner">'+escapeHTML(d.partenaire || 'Apporteur')+'</span>' : '';
+      return '' +
+        '<div class="invoice-row'+(isApporteur ? ' is-apporteur' : '')+'" data-row-id="'+d.id+'">' +
+          '<input type="checkbox" data-invoice-id="'+d.id+'" '+checked+'>' +
+          '<span class="invoice-row-name">'+escapeHTML(d.nom)+'</span>' +
+          partnerBadge +
+          (d.aFacturer ? '<span class="invoice-row-billed" title="Déjà marqué « À encaisser » dans le tableau">🧾 déjà facturé</span>' : '') +
+          '<span class="invoice-row-date">'+escapeHTML(invoiceMoisNotaireLabel(d))+'</span>' +
+          '<span class="invoice-row-meta">'+euroSmart(Number(d.honoraires)||0)+'</span>' +
+          '<span class="invoice-row-taux">' +
+            '<input type="number" class="invoice-taux-input" data-taux-id="'+d.id+'" value="'+(pct.toString())+'" step="1" min="0" max="100"> %' +
+          '</span>' +
+        '</div>' +
+        '<div class="invoice-taux-confirm" data-confirm-id="'+d.id+'" hidden>' +
+          '<span>Mettre aussi à jour ce taux sur le dossier&nbsp;?</span>' +
+          '<button type="button" class="btn btn-sm btn-primary" data-confirm="yes" data-id="'+d.id+'">Oui, mettre à jour</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" data-confirm="no" data-id="'+d.id+'">Non, juste ici</button>' +
+        '</div>';
+    }
+
+    var html = transactions.map(rowHtml).join('');
+    if (apporteurs.length){
+      html += '<div class="invoice-group-sep">Apporteurs d’affaire — facture séparée (client différent)</div>';
+      html += apporteurs.map(rowHtml).join('');
+    }
+    list.innerHTML = html;
+
+    list.querySelectorAll('.invoice-row').forEach(function(row){
+      var id = row.getAttribute('data-row-id');
+      var cb = row.querySelector('input[type="checkbox"]');
+      row.addEventListener('click', function(e){
+        if (e.target.closest('.invoice-taux-input')) return;
+        if (e.target === cb) return; // la case gère déjà son propre clic
+        cb.checked = !cb.checked;
+        cb.dispatchEvent(new Event('change'));
+      });
+      cb.addEventListener('change', function(){
+        if (cb.checked) invoiceHelper.selected[id] = true; else delete invoiceHelper.selected[id];
+        updateInvoiceBulkTauxVisibility();
+        renderInvoiceOutputs();
+      });
+    });
+
+    list.querySelectorAll('.invoice-taux-input').forEach(function(inp){
+      inp.addEventListener('click', function(e){ e.stopPropagation(); });
+      inp.addEventListener('change', function(){
+        var id = inp.getAttribute('data-taux-id');
+        var d = state.dossiers.find(function(x){ return x.id===id; });
+        if (!d) return;
+        var newPct = Number(inp.value);
+        if (isNaN(newPct)) return;
+        invoiceHelper.tauxOverride[id] = newPct;
+        renderInvoiceOutputs();
+        var storedPct = invoiceResolvedTauxPct(d, autoRates);
+        var confirmEl = invoiceConfirmRowFor(id);
+        if (confirmEl) confirmEl.hidden = Math.abs(newPct - storedPct) <= 0.001;
+      });
+    });
+
+    list.parentElement.querySelectorAll('.invoice-taux-confirm button[data-confirm]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-id');
+        if (btn.getAttribute('data-confirm') === 'yes'){
+          var d = state.dossiers.find(function(x){ return x.id===id; });
+          var pct = invoiceHelper.tauxOverride[id];
+          if (d && pct !== undefined && !isNaN(pct)){
+            d.taux = Number(pct) / 100;
+            render();
+            persistDossier(d);
+            toast('Taux mis à jour sur le dossier.');
+          }
+        }
+        var confirmEl = invoiceConfirmRowFor(id);
+        if (confirmEl) confirmEl.hidden = true;
+      });
+    });
+
+    updateInvoiceBulkTauxVisibility();
+  }
+
+  function applyBulkInvoiceTaux(){
+    var input = document.getElementById('invoiceBulkTauxInput');
+    var val = Number(input.value);
+    if (isNaN(val) || !input.value){ toast('Indique un taux valide.'); return; }
+    var ids = selectedInvoiceIds();
+    if (!ids.length) return;
+    ids.forEach(function(id){ invoiceHelper.tauxOverride[id] = val; });
+    renderInvoiceSelectList();
+    renderInvoiceOutputs();
+    var all = yearDossiers();
+    var autoRates = monthlyAutoRates(all, state.settings);
+    ids.forEach(function(id){
+      var d = state.dossiers.find(function(x){ return x.id===id; });
+      if (!d) return;
+      var storedPct = invoiceResolvedTauxPct(d, autoRates);
+      var confirmEl = invoiceConfirmRowFor(id);
+      if (confirmEl) confirmEl.hidden = Math.abs(val - storedPct) <= 0.001;
+    });
+    input.value = '';
+  }
+
+  function openInvoiceHelper(){
+    invoiceHelper.selected = {};
+    invoiceHelper.tauxOverride = {};
+    // Pré-coche automatiquement les dossiers dont l'encaissement est attendu
+    // ce mois-ci (basé sur dateEncaissement, modifiable ensuite librement) —
+    // demandé par Séb pour ne pas avoir à tout cocher à la main à chaque fois.
+    var curKey = currentMonthKey();
+    invoiceEligibleDossiers().forEach(function(d){
+      if (d.type === 'APPORTEUR') return; // les VousFinancer : on pose la question (voir plus bas)
+      if (d.dateEncaissement && d.dateEncaissement.slice(0, 7) === curKey){
+        invoiceHelper.selected[d.id] = true;
+      }
+    });
+    // Demandé par Séb le 20/11/2026 : les dossiers VousFinancer (APPORTEUR) se facturent à
+    // part et parfois plus tard. S'il y en a à facturer (encaissement prévu ce mois-ci ou un
+    // mois précédent, toujours en attente, pas encore marqués « À encaisser »), on lui demande
+    // s'il veut les inclure ; ils ne sont cochés que s'il répond oui.
+    invoiceHelper.apporteurAsk = invoiceEligibleDossiers().filter(function(d){
+      return d.type === 'APPORTEUR' && !d.aFacturer && d.dateEncaissement && d.dateEncaissement.slice(0, 7) <= curKey;
+    }).map(function(d){ return d.id; });
+    renderApporteurAsk();
+    document.getElementById('invoiceMarkConfirm').hidden = true;
+    document.getElementById('invoiceModalFoot').hidden = false;
+    document.getElementById('invoiceScrim').classList.add('open');
+    document.getElementById('invoiceModal').classList.add('open');
+    renderInvoiceSelectList();
+    renderInvoiceOutputs();
+  }
+  function renderApporteurAsk(){
+    var el = document.getElementById('invoiceApporteurAsk');
+    var ids = invoiceHelper.apporteurAsk || [];
+    if (!ids.length){ el.hidden = true; el.innerHTML = ''; return; }
+    var byId = {}; state.dossiers.forEach(function(d){ byId[d.id] = d; });
+    var names = ids.map(function(id){ var d = byId[id]; return d ? escapeHTML(d.nom)+' ('+escapeHTML(invoiceMoisNotaireLabel(d))+')' : ''; }).filter(Boolean);
+    el.innerHTML = '<strong>Inclure les dossiers VousFinancer dans cette facture&nbsp;?</strong>' +
+      '<span class="ask-names">'+ids.length+' dossier'+(ids.length>1?'s':'')+' à facturer : '+names.join(', ')+'</span>' +
+      '<div class="ask-actions"><button type="button" class="btn btn-sm btn-ghost" id="btnApporteurAskNo">Non</button>' +
+      '<button type="button" class="btn btn-sm btn-primary" id="btnApporteurAskYes">Oui, les cocher</button></div>';
+    el.hidden = false;
+    document.getElementById('btnApporteurAskNo').addEventListener('click', function(){ answerApporteurAsk(false); });
+    document.getElementById('btnApporteurAskYes').addEventListener('click', function(){ answerApporteurAsk(true); });
+  }
+  function answerApporteurAsk(yes){
+    if (yes) (invoiceHelper.apporteurAsk || []).forEach(function(id){ invoiceHelper.selected[id] = true; });
+    invoiceHelper.apporteurAsk = [];
+    renderApporteurAsk();
+    renderInvoiceSelectList();
+    renderInvoiceOutputs();
+  }
+
+  function closeInvoiceHelper(){
+    document.getElementById('invoiceScrim').classList.remove('open');
+    document.getElementById('invoiceModal').classList.remove('open');
+    document.getElementById('invoiceMarkConfirm').hidden = true;
+    document.getElementById('invoiceModalFoot').hidden = false;
+  }
+
+  // Après avoir préparé la facture, Séb peut valider : les dossiers cochés
+  // sont marqués `aFacturer = true` et apparaissent surlignés (fond ambré +
+  // badge « 🧾 À encaisser ») dans le tableau principal tant qu'ils restent
+  // « En attente », pour qu'il pense à cliquer « ✓ Payé » dès réception de
+  // l'argent. Le flag est retiré automatiquement au clic sur « ✓ Payé ».
+  // Demandé par Séb le 09/10/2026.
+  function askMarkInvoiced(){
+    var ids = selectedInvoiceIds();
+    if (!ids.length){ toast('Coche au moins un dossier à facturer.'); return; }
+    var byId = {}; state.dossiers.forEach(function(d){ byId[d.id] = d; });
+    document.getElementById('invoiceMarkNames').textContent = ids.map(function(id){ return byId[id] ? byId[id].nom : ''; }).filter(Boolean).join(' · ');
+    document.getElementById('invoiceModalFoot').hidden = true;
+    document.getElementById('invoiceMarkConfirm').hidden = false;
+  }
+  function cancelMarkInvoiced(){
+    document.getElementById('invoiceMarkConfirm').hidden = true;
+    document.getElementById('invoiceModalFoot').hidden = false;
+  }
+  function confirmMarkInvoiced(){
+    var ids = selectedInvoiceIds();
+    var byId = {};
+    state.dossiers.forEach(function(d){ byId[d.id] = d; });
+    var n = 0;
+    ids.forEach(function(id){
+      var d = byId[id];
+      if (!d) return;
+      d.aFacturer = true;
+      persistDossier(d);
+      n++;
+    });
+    render();
+    toast(n > 1 ? n + ' dossiers surlignés dans le tableau.' : 'Dossier surligné dans le tableau.');
+    closeInvoiceHelper();
+  }
+
+  /* ---------------- aide fiscale (« Impôts » — URSSAF & TVA) ---------------- */
+  // Reprend volontairement la sélection en cours de « Préparer facture »
+  // (invoiceHelper.selected) plutôt que d'avoir sa propre liste à cocher :
+  // le montant HT à déclarer à l'URSSAF, c'est exactement le total HT des
+  // dossiers que Séb vient de facturer dans Indy. Choix confirmé par Séb.
+  var TAX_TVA_RATES = [20, 10, 5.5, 2.1];
+
+  function wireCopyButtons(container){
+    container.querySelectorAll('.btn-copy').forEach(function(btn){
+      btn.addEventListener('click', function(){ copyToClipboard(btn.getAttribute('data-copy'), btn); });
+    });
+  }
+
+  // Reproduit exactement l'arrondi de la vraie facture Indy : chaque ligne
+  // « Prix unitaire HT » y est déjà arrondie à 2 décimales (c'est le nombre que
+  // Séb recopie), et la ligne « Participation 3 % » combinée n'est arrondie
+  // qu'une seule fois (même règle que renderInvoiceResults). Sommer les valeurs
+  // brutes puis arrondir une seule fois à la toute fin donnerait parfois 1
+  // centime d'écart avec le total HT réellement affiché sur la facture.
+  function taxSelectionTotals(){
+    var ids = selectedInvoiceIds();
+    var byId = {};
+    state.dossiers.forEach(function(d){ byId[d.id] = d; });
+    var all = yearDossiers();
+    var autoRates = monthlyAutoRates(all, state.settings);
+    var rows = [];
+    var sumHTLines = 0;
+    var participationTotal = 0;
+    ids.forEach(function(id){
+      var d = byId[id];
+      if (!d) return;
+      var line = invoiceLineFor(d, autoRates);
+      var htLine = Math.round(line.commissionBrute * 100) / 100;
+      sumHTLines += htLine;
+      participationTotal += line.participationEUR;
+      rows.push({ d: d, ht: htLine });
+    });
+    participationTotal = Math.round(participationTotal * 100) / 100;
+    var totalHT = Math.round((sumHTLines - participationTotal) * 100) / 100;
+    var tva = Math.round(totalHT * state.settings.tva * 100) / 100;
+    return { rows: rows, totalHT: totalHT, tva: tva, participationTotal: participationTotal };
+  }
+
+  function renderTaxSelectionSummary(){
+    var el = document.getElementById('taxSelectionSummary');
+    var t = taxSelectionTotals();
+    if (!t.rows.length){
+      el.innerHTML = '<div class="invoice-empty">Aucun dossier sélectionné pour l’instant — coche des dossiers dans « Préparer facture » pour voir le montant HT et la TVA à déclarer ici.</div>';
+      return;
+    }
+    var listHtml = t.rows.map(function(r){
+      return '<div class="tax-selected-row"><span>'+escapeHTML(r.d.nom)+'</span><span class="invoice-row-date">'+escapeHTML(invoiceMoisNotaireLabel(r.d))+'</span></div>';
+    }).join('');
+    el.innerHTML =
+      '<div class="tax-selected-list">'+listHtml+'</div>' +
+      invoiceFieldCard('Montants à déclarer (sélection « Préparer facture »)', [
+        { label: 'Total HT (URSSAF)', value: rawFr(t.totalHT) },
+        { label: 'TVA collectée', value: rawFr(t.tva) }
+      ]);
+    wireCopyButtons(el);
+  }
+
+  function depenseDeduction(d){
+    var taux = Number(d.tauxTva) || 0;
+    var montant = Number(d.montantTTC) || 0;
+    return montant * (taux / 100) / (1 + taux / 100);
+  }
+
+  function formatDateFr(iso){
+    if (!iso) return '—';
+    var p = iso.split('-');
+    if (p.length !== 3) return iso;
+    return p[2] + '/' + p[1] + '/' + p[0];
+  }
+
+  // Heure de saisie d'une dépense : champ createdAt (dépenses récentes), sinon
+  // décodée depuis l'id (horodatage base36, comme pour les dossiers).
+  function depenseSaisieAt(d){ return d.createdAt || creationTimeFromId(d.id) || ''; }
+
+  function renderTaxExpenses(){
+    var el = document.getElementById('taxExpenseList');
+    // Plus récente en haut : d'abord par date de la dépense, puis — à date égale
+    // (cas courant : plusieurs dépenses saisies le même jour) — par heure de
+    // saisie, pour que la dernière ligne entrée apparaisse tout en haut.
+    var period = currentTaxPeriod();
+    var periodEnd = periodEndIso(period);
+    var list = openDepenses().sort(function(a,b){
+      var byDate = (b.date||'').localeCompare(a.date||'');
+      if (byDate) return byDate;
+      return depenseSaisieAt(b).localeCompare(depenseSaisieAt(a));
+    });
+    if (!list.length){
+      el.innerHTML = '<div class="invoice-empty">Aucune dépense en cours. Les dépenses des mois déjà déclarés sont dans l’historique, plus bas.</div>';
+    } else {
+      // Valeurs en cours de saisie dans la ligne de modification (si la liste est redessinée
+      // pendant qu'on modifie, par ex. à cause de la synchro, on ne perd pas ce qui est tapé).
+      var prevEdit = null;
+      if (taxUi.editId && document.getElementById('taxEditDesc')){
+        prevEdit = { id: taxUi.editId, description: document.getElementById('taxEditDesc').value, montant: document.getElementById('taxEditMontant').value,
+          taux: document.getElementById('taxEditTaux').value, date: document.getElementById('taxEditDate').value };
+      }
+      el.innerHTML = list.map(function(d){
+        if (taxUi.editId === d.id) return expenseEditRowHtml(d, prevEdit && prevEdit.id === d.id ? prevEdit : null);
+        var ded = depenseDeduction(d);
+        var isNext = (d.date||'') > periodEnd; // datée après le mois à déclarer → prochaine déclaration
+        return '<div class="tax-expense-row is-editable'+(isNext?' is-next':'')+'" data-edit-row="'+d.id+'" title="Cliquer pour modifier">' +
+          '<span class="tax-expense-date">'+formatDateFr(d.date)+'</span>' +
+          '<span class="tax-expense-desc">'+escapeHTML(d.description || '—')+'</span>' +
+          (isNext ? '<span class="tax-next-tag" title="Ira dans la déclaration suivante">mois suivant</span>' : '') +
+          '<span class="tax-expense-amount">'+rawFr(d.montantTTC)+' € TTC</span>' +
+          '<span class="tax-expense-taux">'+rawFr(Number(d.tauxTva))+' %</span>' +
+          '<span class="tax-expense-ded">-'+fixed2Fr(ded)+' €</span>' +
+          '<button type="button" class="tax-expense-edit" data-edit-id="'+d.id+'" aria-label="Modifier" title="Modifier">✎</button>' +
+          '<button type="button" class="tax-expense-delete" data-delete-id="'+d.id+'" aria-label="Supprimer">✕</button>' +
+        '</div>';
+      }).join('');
+      el.querySelectorAll('.tax-expense-delete').forEach(function(btn){
+        btn.addEventListener('click', function(e){ e.stopPropagation(); deleteDepense(btn.getAttribute('data-delete-id')); });
+      });
+      // Clic sur la ligne (ou sur ✎) → modification de la dépense (demandé par Séb le 02/12/2026)
+      el.querySelectorAll('[data-edit-row]').forEach(function(row){
+        row.addEventListener('click', function(){ openExpenseEdit(row.getAttribute('data-edit-row')); });
+      });
+      wireExpenseEditRow();
+    }
+    var nbNext = list.filter(function(d){ return (d.date||'') > periodEnd; }).length;
+    if (nbNext){
+      // insertAdjacentHTML (et non innerHTML +=) : innerHTML += reconstruirait toute la liste
+      // et ferait perdre leur action aux boutons ✕ déjà branchés (bug corrigé le 03/11/2026).
+      el.insertAdjacentHTML('beforeend', '<div class="tax-next-note">'+nbNext+' dépense'+(nbNext>1?'s':'')+' datée'+(nbNext>1?'s':'')+' après '+periodLabel(period).toLowerCase()+' : '+(nbNext>1?'elles iront':'elle ira')+' dans la déclaration suivante.</div>');
+    }
+    renderTaxTotals();
+    renderTaxClose();
+    renderTaxHistory();
+  }
+
+  function renderTaxTotals(){
+    var el = document.getElementById('taxTotals');
+    var period = currentTaxPeriod();
+    var periodDeps = depensesForPeriod(period);
+    var totalDed = periodDeps.reduce(function(sum, d){ return sum + depenseDeduction(d); }, 0);
+    totalDed = Math.round(totalDed * 100) / 100;
+    var t = taxSelectionTotals();
+    // Demandé par Séb (17/10/2026) : le total de TVA déductible est l'info à reporter
+    // sur la déclaration de TVA → carte principale, copiable. La déclaration se fait
+    // à l'euro le plus proche (74,27 → 74 ; 74,55 → 75), donc le chiffre affiché et
+    // copié est arrondi à l'euro ; le total exact reste indiqué en petit.
+    // La TVA nette est une simple information de contrôle (pas de bouton Copier),
+    // calculée comme sur le formulaire de déclaration : base HT arrondie à l'euro ×
+    // taux de TVA, arrondi à l'euro, moins la TVA déductible arrondie à l'euro.
+    var nb = periodDeps.length;
+    var dedEuro = Math.round(totalDed);
+    var baseHTEuro = Math.round(t.totalHT);
+    var tvaBruteEuro = Math.round(baseHTEuro * state.settings.tva);
+    var netEuro = tvaBruteEuro - dedEuro;
+    var netIsCredit = netEuro < 0;
+    var tauxTxt = String(Math.round(state.settings.tva*10000)/100).replace('.', ',');
+    el.innerHTML =
+      '<div class="tax-ded-main">' +
+        invoiceFieldCard('TVA déductible à déclarer — '+periodLabel(period)+' ('+nb+' dépense'+(nb>1?'s':'')+')', [{ label: 'Montant à reporter (arrondi à l\'euro)', value: String(dedEuro) }]) +
+        '<div class="tax-ded-exact">Total exact : '+fixed2Fr(totalDed)+' € → arrondi à l\'euro le plus proche : <strong>'+dedEuro+' €</strong></div>' +
+      '</div>' +
+      '<div class="tax-net-info'+(netIsCredit?' is-credit':'')+'">' +
+        '<div class="tax-net-title">Pour vérifier ta déclaration — '+(netIsCredit ? 'crédit de TVA (rien à payer)' : 'TVA nette à payer')+'</div>' +
+        '<div class="tax-net-amount">'+formatThousands(Math.abs(netEuro))+' €</div>' +
+        '<div class="tax-net-detail">Base HT '+formatThousands(baseHTEuro)+' € × '+tauxTxt+' % = '+formatThousands(tvaBruteEuro)+' € de TVA collectée − '+formatThousands(dedEuro)+' € de TVA déductible</div>' +
+      '</div>';
+    wireCopyButtons(el);
+  }
+
+  /* ---------------- déclarations de TVA mensuelles (clôture + historique) ----------------
+     Demandé par Séb le 03/11/2026 : une fois la déclaration de TVA faite, il clôture le
+     mois. Les dépenses datées jusqu'à la fin du mois choisi reçoivent d.declaration =
+     'AAAA-MM' et passent dans l'historique ; le compteur repart à zéro. Les dépenses
+     datées après restent en cours (déclaration suivante). Historique groupé par année,
+     avec « Rouvrir » (erreur de clôture) et suppression par mois ou par année entière. */
+  var taxUi = { period:null, confirmClose:false, histOpen:false, expanded:{}, selected:{}, confirmDelete:false };
+
+  function openDepenses(){ return state.depenses.filter(function(d){ return !d.declaration; }); }
+  function monthKeyOf(date){ var d = date || new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+  function prevMonthKey(key){ var y=+key.slice(0,4), m=+key.slice(5,7)-1; if (m<1){ m=12; y--; } return y+'-'+String(m).padStart(2,'0'); }
+  function periodEndIso(key){ var y=+key.slice(0,4), m=+key.slice(5,7); var last=new Date(y, m, 0).getDate(); return key+'-'+String(last).padStart(2,'0'); }
+  function periodLabel(key){ var l = MOIS_FR_LONG[+key.slice(5,7)-1]; return l.charAt(0).toUpperCase()+l.slice(1)+' '+key.slice(0,4); }
+  function declarationKeys(){
+    var keys = {};
+    state.declarations.forEach(function(x){ keys[x.id]=true; });
+    state.depenses.forEach(function(d){ if (d.declaration) keys[d.declaration]=true; });
+    return Object.keys(keys).sort().reverse();
+  }
+  function isDeclared(key){ return declarationKeys().indexOf(key) > -1; }
+  // Mois proposés : du plus ancien mois ayant une dépense en cours jusqu'au mois actuel.
+  function taxPeriodOptions(){
+    var cur = monthKeyOf(new Date());
+    var min = prevMonthKey(cur);
+    openDepenses().forEach(function(d){ if (d.date && d.date.slice(0,7) < min) min = d.date.slice(0,7); });
+    var out = [], k = cur;
+    while (k >= min){ out.push(k); k = prevMonthKey(k); }
+    return out;
+  }
+  // Par défaut : le mois précédent (déclaration mensuelle faite début de mois suivant),
+  // sauf s'il est déjà clôturé et qu'il ne reste rien à y déclarer.
+  function currentTaxPeriod(){
+    var opts = taxPeriodOptions();
+    if (taxUi.period && opts.indexOf(taxUi.period) > -1) return taxUi.period;
+    var prev = prevMonthKey(monthKeyOf(new Date()));
+    if (isDeclared(prev) && !depensesForPeriod(prev).length) return monthKeyOf(new Date());
+    return prev;
+  }
+  function depensesForPeriod(key){
+    var end = periodEndIso(key);
+    return openDepenses().filter(function(d){ return (d.date||'') <= end; });
+  }
+  function declarationStats(key){
+    var deps = state.depenses.filter(function(d){ return d.declaration === key; });
+    var doc = state.declarations.filter(function(x){ return x.id === key; })[0] || null;
+    var exact = Math.round(deps.reduce(function(s,d){ return s + depenseDeduction(d); }, 0) * 100) / 100;
+    if (!deps.length && doc){ exact = doc.totalExact || 0; }
+    return { key:key, deps:deps, doc:doc, nb: deps.length || (doc ? doc.nbDepenses||0 : 0), exact: exact, euro: Math.round(exact) };
+  }
+
+  function renderTaxClose(){
+    var el = document.getElementById('taxClose');
+    var period = currentTaxPeriod();
+    var deps = depensesForPeriod(period);
+    var exact = Math.round(deps.reduce(function(s,d){ return s + depenseDeduction(d); }, 0) * 100) / 100;
+    var already = isDeclared(period);
+    var opts = taxPeriodOptions().map(function(k){
+      return '<option value="'+k+'"'+(k===period?' selected':'')+'>'+periodLabel(k)+(isDeclared(k)?' (déjà clôturé)':'')+'</option>';
+    }).join('');
+    var html =
+      '<div class="tax-close-row">' +
+        '<label for="taxPeriodSelect">Déclaration du mois</label>' +
+        '<select id="taxPeriodSelect">'+opts+'</select>' +
+        '<button type="button" class="btn btn-primary btn-sm" id="btnCloseDecl"'+(deps.length?'':' disabled')+'>✓ Déclaration faite — clôturer</button>' +
+      '</div>' +
+      '<div class="tax-close-hint">' + (deps.length
+        ? 'Une fois ta déclaration de TVA envoyée, clôture le mois : ses dépenses passent dans l’historique et le compteur repart à zéro.'
+        : 'Aucune dépense à déclarer pour '+periodLabel(period).toLowerCase()+'.') +
+        (already && deps.length ? ' Ce mois est déjà clôturé : ces dépenses (saisies après coup) y seront ajoutées.' : '') +
+      '</div>';
+    if (taxUi.confirmClose && deps.length){
+      html += '<div class="tax-confirm">Clôturer <strong>'+periodLabel(period)+'</strong> ? Les '+deps.length+' dépense'+(deps.length>1?'s':'')+
+        ' datée'+(deps.length>1?'s':'')+' jusqu’au '+formatDateFr(periodEndIso(period))+' (<strong>'+Math.round(exact)+' €</strong> de TVA déduite, exact '+fixed2Fr(exact)+' €) passent dans l’historique.' +
+        '<div class="tax-confirm-actions"><button type="button" class="btn btn-sm" id="btnCloseDeclNo">Non</button>' +
+        '<button type="button" class="btn btn-sm btn-primary" id="btnCloseDeclYes">Oui, clôturer</button></div></div>';
+    }
+    el.innerHTML = html;
+    document.getElementById('taxPeriodSelect').addEventListener('change', function(e){
+      taxUi.period = e.target.value; taxUi.confirmClose = false; renderTaxExpenses();
+    });
+    document.getElementById('btnCloseDecl').addEventListener('click', function(){ taxUi.confirmClose = true; renderTaxClose(); });
+    if (document.getElementById('btnCloseDeclNo')){
+      document.getElementById('btnCloseDeclNo').addEventListener('click', function(){ taxUi.confirmClose = false; renderTaxClose(); });
+      document.getElementById('btnCloseDeclYes').addEventListener('click', function(){ closeDeclaration(period); });
+    }
+  }
+
+  function closeDeclaration(key){
+    var deps = depensesForPeriod(key);
+    if (!deps.length) return;
+    var now = new Date().toISOString();
+    deps.forEach(function(d){ d.declaration = key; d.declareLe = now; persistDepense(d); });
+    var st = declarationStats(key);
+    var prev = state.declarations.filter(function(x){ return x.id === key; })[0];
+    var dec = { id:key, periode:key, label:periodLabel(key), closedAt: prev ? prev.closedAt : now, updatedAt: now,
+                nbDepenses: st.deps.length, totalExact: st.exact, totalArrondi: st.euro };
+    state.declarations = state.declarations.filter(function(x){ return x.id !== key; }).concat([dec]);
+    persistDeclaration(dec);
+    taxUi.confirmClose = false; taxUi.period = null;
+    toast(periodLabel(key)+' clôturé : '+st.euro+' € de TVA déduite ✓');
+    renderTaxExpenses();
+  }
+
+  function reopenDeclaration(key){
+    state.depenses.forEach(function(d){
+      if (d.declaration === key){ delete d.declaration; delete d.declareLe; persistDepense(d); }
+    });
+    state.declarations = state.declarations.filter(function(x){ return x.id !== key; });
+    persistDeclarationDelete(key);
+    delete taxUi.selected[key];
+    taxUi.period = key;
+    toast(periodLabel(key)+' rouvert : ses dépenses sont revenues dans le compteur.');
+    renderTaxExpenses();
+  }
+
+  function deleteSelectedDeclarations(){
+    var keys = Object.keys(taxUi.selected).filter(function(k){ return taxUi.selected[k]; });
+    var nbDeps = 0;
+    keys.forEach(function(key){
+      state.depenses.filter(function(d){ return d.declaration === key; }).forEach(function(d){ persistDepenseDelete(d.id); nbDeps++; });
+      state.depenses = state.depenses.filter(function(d){ return d.declaration !== key; });
+      state.declarations = state.declarations.filter(function(x){ return x.id !== key; });
+      persistDeclarationDelete(key);
+    });
+    taxUi.selected = {}; taxUi.confirmDelete = false;
+    toast(keys.length+' mois supprimé'+(keys.length>1?'s':'')+' ('+nbDeps+' dépense'+(nbDeps>1?'s':'')+').');
+    renderTaxExpenses();
+  }
+
+  function renderTaxHistory(){
+    var el = document.getElementById('taxHistory');
+    var keys = declarationKeys();
+    // on oublie les sélections de mois qui n'existent plus
+    Object.keys(taxUi.selected).forEach(function(k){ if (keys.indexOf(k)===-1) delete taxUi.selected[k]; });
+    var byYear = {};
+    keys.forEach(function(k){ (byYear[k.slice(0,4)] = byYear[k.slice(0,4)] || []).push(k); });
+    var years = Object.keys(byYear).sort().reverse();
+    var body = '';
+    if (!keys.length){
+      body = '<div class="tax-hist-empty">Aucune déclaration clôturée pour l’instant.</div>';
+    } else {
+      years.forEach(function(y){
+        var ks = byYear[y];
+        var nbSel = ks.filter(function(k){ return taxUi.selected[k]; }).length;
+        var sumY = ks.reduce(function(s,k){ return s + declarationStats(k).euro; }, 0);
+        body += '<div class="tax-hist-year"><input type="checkbox" class="tax-year-cb" data-year="'+y+'"'+(nbSel===ks.length?' checked':'')+' title="Sélectionner toute l’année '+y+'">' +
+          '<span>'+y+'</span><span class="tax-hist-sum">'+ks.length+' mois · '+formatThousands(sumY)+' € de TVA déduite</span></div>';
+        ks.forEach(function(k){
+          var st = declarationStats(k);
+          var closed = st.doc && st.doc.closedAt ? formatDateFr(st.doc.closedAt.slice(0,10)) : '—';
+          body += '<div class="tax-hist-row"><input type="checkbox" class="tax-month-cb" data-key="'+k+'"'+(taxUi.selected[k]?' checked':'')+'>' +
+            '<span class="tax-hist-month">'+periodLabel(k)+'</span>' +
+            '<span class="tax-hist-info">'+st.nb+' dépense'+(st.nb>1?'s':'')+' · <strong>'+st.euro+' €</strong> déduits (exact '+fixed2Fr(st.exact)+' €)<small>clôturé le '+closed+'</small></span>' +
+            '<button type="button" class="btn btn-ghost btn-sm tax-hist-toggle" data-key="'+k+'">'+(taxUi.expanded[k]?'Masquer':'Voir')+'</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm tax-hist-reopen" data-key="'+k+'" title="Remettre ces dépenses dans le compteur en cours">Rouvrir</button></div>';
+          if (taxUi.expanded[k]){
+            var deps = st.deps.slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); });
+            body += '<div class="tax-hist-detail">' + (deps.length ? deps.map(function(d){
+              return '<div class="tax-expense-row"><span class="tax-expense-date">'+formatDateFr(d.date)+'</span>' +
+                '<span class="tax-expense-desc">'+escapeHTML(d.description || '—')+'</span>' +
+                '<span class="tax-expense-amount">'+rawFr(d.montantTTC)+' € TTC</span>' +
+                '<span class="tax-expense-taux">'+rawFr(Number(d.tauxTva))+' %</span>' +
+                '<span class="tax-expense-ded">-'+fixed2Fr(depenseDeduction(d))+' €</span></div>';
+            }).join('') : '<div class="tax-hist-empty">Détail indisponible.</div>') + '</div>';
+          }
+        });
+      });
+      var sel = Object.keys(taxUi.selected).filter(function(k){ return taxUi.selected[k]; });
+      body += '<div class="tax-hist-foot"><button type="button" class="btn btn-sm btn-ghost" id="btnDeleteDecl"'+(sel.length?'':' disabled')+'>🗑 Supprimer la sélection'+(sel.length?' ('+sel.length+' mois)':'')+'</button></div>';
+      if (taxUi.confirmDelete && sel.length){
+        var nbD = state.depenses.filter(function(d){ return sel.indexOf(d.declaration) > -1; }).length;
+        body += '<div class="tax-confirm danger">Supprimer définitivement <strong>'+sel.length+' mois</strong> ('+sel.sort().map(periodLabel).join(', ')+') et leurs <strong>'+nbD+' dépense'+(nbD>1?'s':'')+'</strong> ? C’est irréversible.' +
+          '<div class="tax-confirm-actions"><button type="button" class="btn btn-sm" id="btnDeleteDeclNo">Annuler</button>' +
+          '<button type="button" class="btn btn-sm btn-danger" id="btnDeleteDeclYes">Oui, supprimer</button></div></div>';
+      }
+    }
+    el.innerHTML = '<details'+(taxUi.histOpen?' open':'')+'><summary>Historique des déclarations ('+keys.length+')</summary>'+body+'</details>';
+    var det = el.querySelector('details');
+    det.addEventListener('toggle', function(){ taxUi.histOpen = det.open; });
+    el.querySelectorAll('.tax-year-cb').forEach(function(cb){
+      var ks = byYear[cb.getAttribute('data-year')];
+      var nbSel = ks.filter(function(k){ return taxUi.selected[k]; }).length;
+      cb.indeterminate = nbSel > 0 && nbSel < ks.length;
+      cb.addEventListener('change', function(){ ks.forEach(function(k){ taxUi.selected[k] = cb.checked; }); taxUi.confirmDelete = false; renderTaxHistory(); });
+    });
+    el.querySelectorAll('.tax-month-cb').forEach(function(cb){
+      cb.addEventListener('change', function(){ taxUi.selected[cb.getAttribute('data-key')] = cb.checked; taxUi.confirmDelete = false; renderTaxHistory(); });
+    });
+    el.querySelectorAll('.tax-hist-toggle').forEach(function(b){
+      b.addEventListener('click', function(){ var k=b.getAttribute('data-key'); taxUi.expanded[k] = !taxUi.expanded[k]; renderTaxHistory(); });
+    });
+    el.querySelectorAll('.tax-hist-reopen').forEach(function(b){
+      b.addEventListener('click', function(){ reopenDeclaration(b.getAttribute('data-key')); });
+    });
+    var bd = document.getElementById('btnDeleteDecl');
+    if (bd) bd.addEventListener('click', function(){ taxUi.confirmDelete = true; renderTaxHistory(); });
+    if (document.getElementById('btnDeleteDeclNo')){
+      document.getElementById('btnDeleteDeclNo').addEventListener('click', function(){ taxUi.confirmDelete = false; renderTaxHistory(); });
+      document.getElementById('btnDeleteDeclYes').addEventListener('click', deleteSelectedDeclarations);
+    }
+  }
+
+  function addDepense(){
+    var montant = Number(document.getElementById('taxExpMontant').value);
+    if (!montant || montant <= 0){ toast('Indique un montant TTC valide.'); return; }
+    var taux = Number(document.getElementById('taxExpTaux').value);
+    var desc = document.getElementById('taxExpDesc').value.trim();
+    var date = document.getElementById('taxExpDate').value || new Date().toISOString().slice(0,10);
+    var d = { id: uid(), description: desc, montantTTC: montant, tauxTva: taux, date: date, createdAt: new Date().toISOString() };
+    state.depenses.push(d);
+    renderTaxExpenses();
+    persistDepense(d);
+    document.getElementById('taxExpDesc').value = '';
+    document.getElementById('taxExpMontant').value = '';
+    document.getElementById('taxExpDate').value = new Date().toISOString().slice(0,10);
+    toast('Dépense ajoutée.');
+  }
+
+  /* ---- saisie intuitive de la description d'une dépense (demandé par Séb le 27/11/2026) ----
+     Propose, dès la 1re lettre, les commerces déjà saisis (tous mois, y compris clôturés),
+     sans tenir compte des majuscules/accents. Les plus utilisés d'abord, puis les plus récents,
+     5 maximum. Les variantes d'écriture sont regroupées sous l'orthographe la plus utilisée.
+     Choisir une proposition règle aussi le taux de TVA utilisé la dernière fois pour ce
+     commerce (modifiable) et place le curseur sur le montant. */
+  var expSuggest = { items: [], active: 0 };
+  function normDesc(s){
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function depenseNameStats(){
+    var groups = {};
+    state.depenses.forEach(function(d){
+      var label = String(d.description || '').replace(/\s+/g, ' ').trim();
+      var words = normDesc(label);
+      var key = words.replace(/ /g, ''); // « LEROYMERLIN » et « Leroy Merlin » = même commerce
+      if (!key) return;
+      var g = groups[key] || (groups[key] = { key: key, words: words, count: 0, last: '', lastTaux: null, spellings: {} });
+      g.count++;
+      g.spellings[label] = (g.spellings[label] || 0) + 1;
+      var when = (d.date || '') + '|' + (d.createdAt || '');
+      if (when >= g.last){ g.last = when; g.lastTaux = d.tauxTva; }
+    });
+    return Object.keys(groups).map(function(k){
+      var g = groups[k];
+      g.label = Object.keys(g.spellings).sort(function(a, b){ return g.spellings[b] - g.spellings[a]; })[0];
+      return g;
+    });
+  }
+  function computeExpSuggestions(q){
+    var nq = normDesc(q), nqs = nq.replace(/ /g, '');
+    if (!nqs) return [];
+    return depenseNameStats().filter(function(g){
+      if (g.key === nqs) return false; // déjà écrit en entier : rien à proposer
+      return g.key.indexOf(nqs) === 0 || (' ' + g.words).indexOf(' ' + nq) > -1;
+    }).sort(function(a, b){
+      var pa = a.key.indexOf(nqs) === 0 ? 0 : 1, pb = b.key.indexOf(nqs) === 0 ? 0 : 1;
+      if (pa !== pb) return pa - pb;            // commence par la saisie d'abord
+      if (b.count !== a.count) return b.count - a.count; // puis les plus utilisés
+      return a.last < b.last ? 1 : -1;          // puis les plus récents
+    }).slice(0, 5);
+  }
+  function highlightMatch(label, q){
+    var nl = normDesc(label), nq = normDesc(q);
+    var i = nl.indexOf(nq) === 0 ? 0 : (nl.indexOf(' ' + nq) > -1 ? nl.indexOf(' ' + nq) + 1 : -1);
+    // pas de surlignage si la saisie ne correspond qu'en ignorant les espaces
+    if (i < 0 || !nq || nl.length !== label.length) return escapeHTML(label);
+    return escapeHTML(label.slice(0, i)) + '<b>' + escapeHTML(label.slice(i, i + nq.length)) + '</b>' + escapeHTML(label.slice(i + nq.length));
+  }
+  function renderExpSuggest(){
+    var box = document.getElementById('taxExpSuggest');
+    var input = document.getElementById('taxExpDesc');
+    var items = expSuggest.items;
+    if (!items.length){ box.hidden = true; box.innerHTML = ''; input.setAttribute('aria-expanded', 'false'); return; }
+    var q = input.value;
+    box.innerHTML = items.map(function(g, i){
+      var meta = (g.lastTaux != null ? String(g.lastTaux).replace('.', ',') + ' %' : '') + ' · ' + g.count + '×';
+      return '<button type="button" class="tax-suggest-item' + (i === expSuggest.active ? ' active' : '') + '" role="option" data-sugg="' + i + '">' +
+        '<span class="tax-suggest-name">' + highlightMatch(g.label, q) + '</span>' +
+        '<span class="tax-suggest-meta">' + meta + '</span></button>';
+    }).join('') + '<div class="tax-suggest-hint">Entrée ou Tab pour choisir · ↑↓ pour changer · Échap pour ignorer</div>';
+    box.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    box.querySelectorAll('[data-sugg]').forEach(function(btn){
+      // mousedown + preventDefault : le champ garde le focus, la liste ne se ferme pas avant le clic
+      btn.addEventListener('mousedown', function(e){ e.preventDefault(); pickExpSuggestion(Number(btn.getAttribute('data-sugg'))); });
+    });
+  }
+  function updateExpSuggest(){
+    expSuggest.items = computeExpSuggestions(document.getElementById('taxExpDesc').value);
+    expSuggest.active = 0;
+    renderExpSuggest();
+  }
+  function closeExpSuggest(){ expSuggest.items = []; renderExpSuggest(); }
+  function pickExpSuggestion(i){
+    var g = expSuggest.items[i];
+    if (!g) return;
+    document.getElementById('taxExpDesc').value = g.label;
+    if (g.lastTaux != null){
+      var sel = document.getElementById('taxExpTaux');
+      var val = String(g.lastTaux);
+      if (Array.prototype.some.call(sel.options, function(o){ return o.value === val; })) sel.value = val;
+    }
+    closeExpSuggest();
+    document.getElementById('taxExpMontant').focus();
+  }
+  function wireExpSuggest(){
+    var input = document.getElementById('taxExpDesc');
+    input.addEventListener('input', updateExpSuggest);
+    input.addEventListener('focus', function(){ if (input.value) updateExpSuggest(); });
+    input.addEventListener('blur', function(){ setTimeout(closeExpSuggest, 120); });
+    input.addEventListener('keydown', function(e){
+      var n = expSuggest.items.length;
+      if (!n) return;
+      if (e.key === 'ArrowDown'){ e.preventDefault(); expSuggest.active = (expSuggest.active + 1) % n; renderExpSuggest(); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); expSuggest.active = (expSuggest.active - 1 + n) % n; renderExpSuggest(); }
+      else if (e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey)){ e.preventDefault(); pickExpSuggestion(expSuggest.active); }
+      else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); closeExpSuggest(); }
+    });
+  }
+
+  /* ---- modification d'une dépense déjà saisie (demandé par Séb le 02/12/2026) ----
+     Cas d'origine : dépenses de novembre saisies avec la date du jour (décembre), donc
+     comptées dans le mauvais mois. Un clic sur la ligne (ou ✎) la transforme en petit
+     formulaire : description, montant TTC, taux, date. Enregistrer (ou Entrée) / Annuler
+     (ou Échap). Seules les dépenses « en cours » sont listées ici ; celles d'un mois clôturé
+     se modifient après « Rouvrir » dans l'historique. */
+  function expenseEditRowHtml(d, prev){
+    var v = prev || { description: d.description || '', montant: d.montantTTC, taux: String(d.tauxTva), date: d.date || '' };
+    var opts = ['20','10','5.5','2.1'];
+    if (opts.indexOf(String(v.taux)) < 0) opts.push(String(v.taux));
+    return '<div class="tax-expense-editrow" data-editing="'+d.id+'">' +
+      '<input type="date" id="taxEditDate" value="'+escapeHTML(v.date)+'" aria-label="Date">' +
+      '<input type="text" id="taxEditDesc" value="'+escapeHTML(v.description)+'" placeholder="Description" aria-label="Description">' +
+      '<input type="number" id="taxEditMontant" value="'+escapeHTML(String(v.montant))+'" step="0.01" min="0" placeholder="Montant TTC" aria-label="Montant TTC">' +
+      '<select id="taxEditTaux" aria-label="Taux de TVA">' + opts.map(function(o){
+        return '<option value="'+o+'"'+(String(v.taux)===o?' selected':'')+'>'+o.replace('.', ',')+' %</option>';
+      }).join('') + '</select>' +
+      '<span class="edit-actions"><button type="button" class="btn btn-sm btn-ghost" id="btnTaxEditCancel">Annuler</button>' +
+      '<button type="button" class="btn btn-sm btn-primary" id="btnTaxEditSave">Enregistrer</button></span>' +
+    '</div>';
+  }
+  function openExpenseEdit(id){
+    taxUi.editId = id;
+    renderTaxExpenses();
+    var f = document.getElementById('taxEditDate');
+    if (f){ f.focus(); f.closest('.tax-expense-editrow').scrollIntoView({ block: 'nearest' }); }
+  }
+  function cancelExpenseEdit(){ taxUi.editId = null; renderTaxExpenses(); }
+  function saveExpenseEdit(){
+    var d = state.depenses.find(function(x){ return x.id === taxUi.editId; });
+    if (!d){ cancelExpenseEdit(); return; }
+    var montant = Number(document.getElementById('taxEditMontant').value);
+    if (!montant || montant <= 0){ toast('Indique un montant TTC valide.'); return; }
+    var date = document.getElementById('taxEditDate').value;
+    if (!date){ toast('Indique une date.'); return; }
+    d.description = document.getElementById('taxEditDesc').value.replace(/\s+/g, ' ').trim();
+    d.montantTTC = montant;
+    d.tauxTva = Number(document.getElementById('taxEditTaux').value);
+    d.date = date;
+    d.updatedAt = new Date().toISOString();
+    taxUi.editId = null;
+    renderTaxExpenses();
+    persistDepense(d);
+    toast('Dépense modifiée'+(d.description ? ' : '+d.description : '')+'.');
+  }
+  function wireExpenseEditRow(){
+    var row = document.querySelector('.tax-expense-editrow');
+    if (!row) return;
+    row.addEventListener('click', function(e){ e.stopPropagation(); });
+    document.getElementById('btnTaxEditSave').addEventListener('click', saveExpenseEdit);
+    document.getElementById('btnTaxEditCancel').addEventListener('click', cancelExpenseEdit);
+    row.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); saveExpenseEdit(); }
+      else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); cancelExpenseEdit(); }
+    });
+  }
+
+  function deleteDepense(id){
+    state.depenses = state.depenses.filter(function(x){ return x.id !== id; });
+    renderTaxExpenses();
+    persistDepenseDelete(id);
+    toast('Dépense supprimée.');
+  }
+
+  function openTaxHelper(){
+    document.getElementById('taxScrim').classList.add('open');
+    document.getElementById('taxModal').classList.add('open');
+    document.getElementById('taxExpDate').value = new Date().toISOString().slice(0,10);
+    taxUi.period = null; taxUi.confirmClose = false; taxUi.confirmDelete = false; taxUi.editId = null;
+    renderTaxSelectionSummary();
+    renderTaxExpenses();
+  }
+  function closeTaxHelper(){
+    document.getElementById('taxScrim').classList.remove('open');
+    document.getElementById('taxModal').classList.remove('open');
+  }
+
+  /* ---------------- wiring ---------------- */
+  function wire(){
+    document.getElementById('btnNew').addEventListener('click', function(){ openDrawer(null); });
+    document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+    document.getElementById('btnCancel').addEventListener('click', closeDrawer);
+    document.getElementById('scrim').addEventListener('click', closeDrawer);
+    document.getElementById('btnSave').addEventListener('click', saveDossier);
+    document.getElementById('btnDelete').addEventListener('click', deleteDossier);
+    document.addEventListener('keydown', function(e){
+      if (e.key!=='Escape') return;
+      closeDrawer();
+      closeInvoiceHelper();
+      closeTaxHelper();
+    });
+
+    document.getElementById('btnInvoiceHelperTop').addEventListener('click', openInvoiceHelper);
+    document.getElementById('btnInvoiceHelperTable').addEventListener('click', openInvoiceHelper);
+    document.getElementById('btnCloseInvoice').addEventListener('click', closeInvoiceHelper);
+    document.getElementById('invoiceScrim').addEventListener('click', closeInvoiceHelper);
+    document.getElementById('btnApplyBulkTaux').addEventListener('click', applyBulkInvoiceTaux);
+    document.getElementById('btnMarkInvoiced').addEventListener('click', askMarkInvoiced);
+    document.getElementById('btnMarkInvoicedNo').addEventListener('click', cancelMarkInvoiced);
+    document.getElementById('btnMarkInvoicedYes').addEventListener('click', confirmMarkInvoiced);
+
+    document.getElementById('btnTaxHelperTop').addEventListener('click', openTaxHelper);
+    document.getElementById('btnCloseTax').addEventListener('click', closeTaxHelper);
+    document.getElementById('taxScrim').addEventListener('click', closeTaxHelper);
+    document.getElementById('btnAddExpense').addEventListener('click', addDepense);
+    wireExpSuggest();
+
+    document.getElementById('toggleIncludeAttente').addEventListener('change', function(e){
+      state.includeAttente = e.target.checked;
+      var all = yearDossiers();
+      var autoRates = monthlyAutoRates(all, state.settings);
+      var included = includedDossiers(all);
+      var computed = included.map(function(d){ return { d:d, c: computeDossier(d, autoRates, state.settings) }; });
+      renderKPIs(computed, all);
+    });
+
+    document.querySelectorAll('#typeGroup input').forEach(function(r){
+      r.addEventListener('change', function(){ updateTypeVisibility(r.value); updatePreview(); });
+    });
+    document.getElementById('fTaux').addEventListener('change', function(e){
+      document.getElementById('tauxCustomField').style.display = (e.target.value==='custom') ? 'block' : 'none';
+      updatePreview();
+    });
+    document.getElementById('fDateNotaire').addEventListener('input', function(e){
+      if (!document.getElementById('fEncaissementDiff').checked){
+        document.getElementById('fDateEncaissement').value = e.target.value;
+      }
+    });
+    document.getElementById('fEncaissementDiff').addEventListener('change', function(e){
+      var enc = document.getElementById('fDateEncaissement');
+      enc.disabled = !e.target.checked;
+      if (!e.target.checked){ enc.value = document.getElementById('fDateNotaire').value; }
+      updatePreview();
+    });
+    ['fNom','fStatut','fHonoraires','fDateNotaire','fDateEncaissement','fTauxCustom','fPartenaire','fContact'].forEach(function(id){
+      document.getElementById(id).addEventListener('input', updatePreview);
+      document.getElementById(id).addEventListener('change', updatePreview);
+    });
+
+    document.getElementById('fContact').addEventListener('change', function(e){
+      var addRow = document.getElementById('contactAddRow');
+      if (e.target.value === '__new__'){
+        addRow.hidden = false;
+        document.getElementById('fContactNew').focus();
+      } else {
+        addRow.hidden = true;
+      }
+    });
+    document.getElementById('btnAddContactInline').addEventListener('click', function(){
+      var name = document.getElementById('fContactNew').value.trim();
+      if (!name) return;
+      addContactApporteur(name);
+      populateContactSelect(name);
+      updatePreview();
+    });
+    document.getElementById('btnCancelContactInline').addEventListener('click', function(){
+      document.getElementById('contactAddRow').hidden = true;
+      document.getElementById('fContact').value = '';
+      updatePreview();
+    });
+    document.getElementById('btnAddContactSettings').addEventListener('click', function(){
+      var input = document.getElementById('cfgContactNew');
+      var name = input.value.trim();
+      if (!name) return;
+      addContactApporteur(name);
+      input.value = '';
+      renderContactChips();
+    });
+    document.getElementById('contactChipList').addEventListener('click', function(e){
+      var btn = e.target.closest('button[data-idx]');
+      if (!btn) return;
+      var idx = Number(btn.getAttribute('data-idx'));
+      removeContactApporteur(idx);
+      renderContactChips();
+    });
+
+    document.getElementById('yearSelect').addEventListener('change', function(e){
+      state.year = Number(e.target.value);
+      state.compareYear = null; // redéfinit l'année de comparaison par défaut pour la nouvelle année affichée
+      render();
+    });
+
+    document.getElementById('compareYearSelect').addEventListener('change', function(e){
+      state.compareYear = e.target.value === 'none' ? 'none' : Number(e.target.value);
+      try{ localStorage.setItem('remuneration_compareYear', String(state.compareYear)); }catch(err){}
+      render();
+    });
+
+    document.getElementById('tabs').addEventListener('click', function(e){
+      var btn = e.target.closest('.tab');
+      if (!btn) return;
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+      btn.classList.add('active');
+      state.tab = btn.getAttribute('data-tab');
+      renderTable(yearDossiers(), monthlyAutoRates(yearDossiers(), state.settings));
+    });
+
+    document.getElementById('searchInput').addEventListener('input', function(e){
+      state.search = e.target.value;
+      renderTable(yearDossiers(), monthlyAutoRates(yearDossiers(), state.settings));
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', function(e){
+      state.sortKey = e.target.value;
+      renderTable(yearDossiers(), monthlyAutoRates(yearDossiers(), state.settings));
+    });
+
+    document.getElementById('simHonoraires').addEventListener('input', function(e){
+      var raw = parseThousands(e.target.value);
+      e.target.value = raw ? formatThousands(raw) : '';
+      var all = yearDossiers();
+      var autoRates = monthlyAutoRates(all, state.settings);
+      var included = includedDossiers(all);
+      var computed = included.map(function(d){ return { d:d, c: computeDossier(d, autoRates, state.settings) }; });
+      renderKPIs(computed, all);
+    });
+
+    document.getElementById('btnSaveSettings').addEventListener('click', saveSettingsFromForm);
+    wireObjEdit();
+
+    document.getElementById('cfgObjectif').addEventListener('input', function(e){
+      var v = Number(e.target.value)||0;
+      document.getElementById('cfgObjectifMensuel').value = Math.round(v/12);
+    });
+    document.getElementById('cfgObjectifMensuel').addEventListener('input', function(e){
+      var v = Number(e.target.value)||0;
+      document.getElementById('cfgObjectif').value = Math.round(v*12);
+    });
+  }
+
+  /* Sécurité (16/12/2026) : plus aucune donnée de dossier dans le code. L'ancienne
+     liste de départ et sa recopie automatique (seedIfEmpty) ont été retirées : elles
+     exposaient des noms de clients dans ce fichier public et pouvaient réécrire
+     d'anciens dossiers et les paramètres si la base paraissait vide. Les données
+     vivent uniquement dans Firestore, protégé par les règles de sécurité. */
+
+  /* ---------------- Firebase Auth + Firestore ---------------- */
+  var firebaseConfig = {
+    apiKey: "AIzaSyDxuWv9GQt4I2vdQH0kbX-u9Dp-IFaxM6A",
+    authDomain: "remuneration-arthurimmo.firebaseapp.com",
+    projectId: "remuneration-arthurimmo",
+    storageBucket: "remuneration-arthurimmo.firebasestorage.app",
+    messagingSenderId: "573906800491",
+    appId: "1:573906800491:web:f1e58ebb7bcd64ebb2062e"
+  };
+  // Seul ce compte a le droit de lire/écrire les données (appliqué aussi côté
+  // règles Firestore : cette vérification côté client n'est qu'un filet de
+  // sécurité supplémentaire pour éviter d'afficher des données à un mauvais compte).
+  var ALLOWED_UID = "kEEUI7PHhFWSrvBIyVa1YrPfgVn2";
+
+  firebase.initializeApp(firebaseConfig);
+  var auth = firebase.auth();
+  var unsubDossiers = null, unsubSettings = null, unsubDepenses = null, unsubDeclarations = null;
+
+  function showLogin(msg){
+    document.getElementById('appRoot').classList.remove('ready');
+    document.getElementById('loginOverlay').hidden = false;
+    document.getElementById('loginError').textContent = msg || '';
+    document.getElementById('btnLoginSubmit').disabled = false;
+    document.getElementById('btnLoginSubmit').textContent = 'Se connecter';
+  }
+  function hideLogin(){
+    document.getElementById('loginOverlay').hidden = true;
+    document.getElementById('appRoot').classList.add('ready');
+  }
+
+  function stopSync(){
+    if (unsubDossiers){ unsubDossiers(); unsubDossiers = null; }
+    if (unsubSettings){ unsubSettings(); unsubSettings = null; }
+    if (unsubDepenses){ unsubDepenses(); unsubDepenses = null; }
+    if (unsubDeclarations){ unsubDeclarations(); unsubDeclarations = null; }
+  }
+
+  function wireAuthUI(){
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = document.getElementById('loginEmail').value.trim();
+      var pass = document.getElementById('loginPassword').value;
+      var btn = document.getElementById('btnLoginSubmit');
+      btn.disabled = true; btn.textContent = 'Connexion…';
+      document.getElementById('loginError').textContent = '';
+      auth.signInWithEmailAndPassword(email, pass).catch(function(err){
+        btn.disabled = false; btn.textContent = 'Se connecter';
+        document.getElementById('loginError').textContent = "Connexion impossible : e-mail ou mot de passe incorrect.";
+      });
+    });
+    document.getElementById('btnLogout').addEventListener('click', function(){
+      stopSync();
+      auth.signOut();
+    });
+  }
+
+  async function onSignedIn(user){
+    state.db = firebase.firestore();
+    hideLogin();
+    setSyncStatus('connecting');
+    try{
+      var settingsSnap = await state.db.doc('config/settings').get();
+      if (settingsSnap.exists){
+        state.settings = Object.assign({}, DEFAULT_SETTINGS, settingsSnap.data());
+      }
+      var dossiersSnap = await state.db.collection('dossiers').get();
+      if (dossiersSnap.size){
+        state.dossiers = dossiersSnap.docs.map(function(doc){ return doc.data(); });
+      }
+      var depensesSnap = await state.db.collection('depenses').get();
+      if (depensesSnap.size){
+        state.depenses = depensesSnap.docs.map(function(doc){ return doc.data(); });
+      }
+      var declSnap = await state.db.collection('declarations').get();
+      state.declarations = declSnap.docs.map(function(doc){ return doc.data(); });
+      fillSettingsForm();
+      render();
+      setSyncStatus('live');
+
+      unsubDossiers = state.db.collection('dossiers').onSnapshot(function(snap){
+        state.dossiers = snap.docs.map(function(doc){ return doc.data(); });
+        render();
+      }, function(){ setSyncStatus('local'); });
+
+      unsubSettings = state.db.doc('config/settings').onSnapshot(function(snap){
+        if (snap.exists){
+          state.settings = Object.assign({}, DEFAULT_SETTINGS, snap.data());
+          fillSettingsForm();
+          render();
+        }
+      }, function(){});
+
+      unsubDepenses = state.db.collection('depenses').onSnapshot(function(snap){
+        state.depenses = snap.docs.map(function(doc){ return doc.data(); });
+        var taxModal = document.getElementById('taxModal');
+        if (taxModal && taxModal.classList.contains('open')) renderTaxExpenses();
+      }, function(){});
+
+      unsubDeclarations = state.db.collection('declarations').onSnapshot(function(snap){
+        state.declarations = snap.docs.map(function(doc){ return doc.data(); });
+        var taxModal = document.getElementById('taxModal');
+        if (taxModal && taxModal.classList.contains('open')) renderTaxExpenses();
+      }, function(){});
+    }catch(e){
+      setSyncStatus('local');
+      render();
+    }
+  }
+
+  function boot(){
+    wire();
+    wireAuthUI();
+    fillSettingsForm();
+    showLogin();
+
+    auth.onAuthStateChanged(function(user){
+      stopSync();
+      if (!user){
+        state.db = null;
+        showLogin();
+        return;
+      }
+      if (user.uid !== ALLOWED_UID){
+        showLogin("Ce compte n'est pas autorisé à accéder à ce registre.");
+        auth.signOut();
+        return;
+      }
+      onSignedIn(user);
+    });
+  }
+
+  boot();
+})();
+</script>
+<script>
+  if ('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+</script>
+</body>
+</html>
